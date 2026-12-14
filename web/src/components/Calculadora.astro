@@ -3,6 +3,13 @@ import SectionHeader from './ui/SectionHeader.astro';
 import { WHATSAPP_NUMBER } from '../lib/constants';
 import { LOAN_RANGE, TERM_RANGE, monthlyPayment, formatCurrency, whatsappLink } from '../lib/loan';
 
+interface Props {
+  number?: string;
+  showHeader?: boolean;
+  tone?: 'muted' | 'light';
+}
+const { number = '01', showHeader = true, tone = 'muted' } = Astro.props;
+
 const initialPayment = monthlyPayment(LOAN_RANGE.default, TERM_RANGE.default);
 const initialHref = whatsappLink(
   WHATSAPP_NUMBER,
@@ -10,13 +17,15 @@ const initialHref = whatsappLink(
 );
 ---
 
-<section id="calculadora" class="relative overflow-hidden bg-surface-muted py-20 sm:py-28">
+<section id="calculadora" class:list={['relative overflow-hidden py-20 sm:py-28', tone === 'muted' ? 'bg-surface-muted' : 'bg-surface']}>
   <div class="container-content">
-    <SectionHeader number="01" kicker="Calcula tu préstamo" title="Descubre cuánto puedes obtener por tu patrimonio">
-      Ajusta el monto y el plazo: el cálculo se actualiza al instante.
-    </SectionHeader>
+    {showHeader && (
+      <SectionHeader number={number} kicker="Calcula tu préstamo" title="Descubre cuánto puedes obtener por tu patrimonio">
+        Ajusta el monto y el plazo: el cálculo se actualiza al instante.
+      </SectionHeader>
+    )}
 
-    <div class="mx-auto mt-14 max-w-4xl overflow-hidden rounded-panel bg-surface shadow-float ring-1 ring-line-subtle">
+    <div class:list={['mx-auto max-w-4xl overflow-hidden rounded-panel bg-surface shadow-float ring-1 ring-line-subtle', showHeader && 'mt-14']}>
       <div class="grid gap-0 lg:grid-cols-[1.15fr_1fr]">
         <!-- Panel de controles -->
         <div class="p-6 sm:p-10">

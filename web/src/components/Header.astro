@@ -1,7 +1,7 @@
 ---
 import Logo from './ui/Logo.astro';
 import Icon from './ui/Icon.astro';
-import { NAV_LINKS, WHATSAPP_NUMBER } from '../lib/constants';
+import { NAV, WHATSAPP_NUMBER } from '../lib/constants';
 import { whatsappLink } from '../lib/loan';
 import { withBase } from '../lib/url';
 
@@ -9,6 +9,11 @@ const ctaHref = whatsappLink(
   WHATSAPP_NUMBER,
   'Hola, quiero solicitar mi préstamo con garantía inmobiliaria con Convalor.',
 );
+
+const path = Astro.url.pathname.replace(/\/$/, '');
+const isActive = (href: string) => path === href.replace(/\/$/, '');
+const isSectionActive = (item: (typeof NAV)[number]) =>
+  item.children ? item.children.some((c) => isActive(c.href)) : isActive(item.href);
 ---
 
 <header
@@ -21,16 +26,64 @@ const ctaHref = whatsappLink(
       <Logo class="h-7 w-auto sm:h-8" />
     </a>
 
-    <nav class="hidden items-center gap-1 lg:flex" aria-label="Navegación principal">
+    <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Navegación principal">
       {
-        NAV_LINKS.map((link) => (
-          <a
-            href={link.href}
-            class="rounded-control px-4 py-2 text-sm font-medium whitespace-nowrap text-fg/75 transition hover:bg-surface-muted hover:text-fg"
-          >
-            {link.label}
-          </a>
-        ))
+        NAV.map((item) =>
+          item.children ? (
+            <div class="group relative" data-dropdown>
+              <button
+                type="button"
+                class:list={[
+                  'inline-flex items-center gap-1.5 rounded-control px-4 py-2 text-sm font-medium whitespace-nowrap transition hover:bg-surface-muted hover:text-fg',
+                  isSectionActive(item) ? 'text-fg' : 'text-fg/75',
+                ]}
+                aria-expanded="false"
+                aria-haspopup="true"
+                data-dropdown-toggle
+              >
+                {item.label}
+                <Icon name="arrow-down" class="h-3.5 w-3.5 transition group-hover:translate-y-0.5" strokeWidth={2.2} />
+                {isSectionActive(item) && <span class="absolute inset-x-4 -bottom-0.5 h-0.5 rounded bg-accent" aria-hidden="true" />}
+              </button>
+              <div
+                class="invisible absolute top-full left-1/2 w-[22rem] -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 data-[open]:visible data-[open]:translate-y-0 data-[open]:opacity-100"
+                data-dropdown-panel
+              >
+                <div class="rounded-card bg-surface p-2 shadow-float ring-1 ring-line-subtle">
+                  {item.children.map((child) => (
+                    <a
+                      href={child.href}
+                      class:list={[
+                        'flex items-start gap-4 rounded-2xl p-4 transition hover:bg-surface-muted',
+                        isActive(child.href) && 'bg-surface-muted',
+                      ]}
+                    >
+                      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-aqua-700">
+                        <Icon name={child.icon ?? 'arrow-right'} />
+                      </span>
+                      <span>
+                        <span class="block text-sm font-semibold text-fg">{child.label}</span>
+                        <span class="mt-0.5 block text-sm text-fg-muted">{child.desc}</span>
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class:list={[
+                'relative rounded-control px-4 py-2 text-sm font-medium whitespace-nowrap transition hover:bg-surface-muted hover:text-fg',
+                isActive(item.href) ? 'text-fg' : 'text-fg/75',
+              ]}
+            >
+              {item.label}
+              {isActive(item.href) && <span class="absolute inset-x-4 -bottom-0.5 h-0.5 rounded bg-accent" aria-hidden="true" />}
+            </a>
+          ),
+        )
       }
     </nav>
 
@@ -53,19 +106,39 @@ const ctaHref = whatsappLink(
     </button>
   </div>
 
-  <div id="mobile-nav" class="hidden border-t border-line-subtle bg-white lg:hidden">
+  <div id="mobile-nav" class="hidden max-h-[calc(100svh-var(--header-h))] overflow-y-auto border-t border-line-subtle bg-white lg:hidden">
     <nav class="container-wide flex flex-col gap-1 py-4" aria-label="Navegación móvil">
       {
-        NAV_LINKS.map((link) => (
-          <a
-            href={link.href}
-            class="flex items-center justify-between rounded-xl px-3 py-3.5 text-base font-medium text-fg/85 transition hover:bg-surface-muted"
-            data-nav-link
-          >
-            {link.label}
-            <Icon name="arrow-right" class="h-4 w-4 text-fg-subtle" />
-          </a>
-        ))
+        NAV.map((item) =>
+          item.children ? (
+            <div class="py-1">
+              <p class="px-3 pt-2 pb-1 text-xs font-semibold tracking-[0.16em] text-fg-subtle uppercase">{item.label}</p>
+              {item.children.map((child) => (
+                <a
+                  href={child.href}
+                  aria-current={isActive(child.href) ? 'page' : undefined}
+                  class="flex items-center gap-3 rounded-xl px-3 py-3 text-base font-medium text-fg/85 transition hover:bg-surface-muted aria-[current=page]:bg-surface-muted"
+                  data-nav-link
+                >
+                  <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-accent-soft text-aqua-700">
+                    <Icon name={child.icon ?? 'arrow-right'} class="h-4 w-4" />
+                  </span>
+                  {child.label}
+                </a>
+              ))}
+            </div>
+          ) : (
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class="flex items-center justify-between rounded-xl px-3 py-3.5 text-base font-medium text-fg/85 transition hover:bg-surface-muted aria-[current=page]:bg-surface-muted aria-[current=page]:text-fg"
+              data-nav-link
+            >
+              {item.label}
+              <Icon name="arrow-right" class="h-4 w-4 text-fg-subtle" />
+            </a>
+          ),
+        )
       }
       <a href={ctaHref} target="_blank" rel="noopener" class="btn-primary mt-3 w-full">
         Solicita tu préstamo
@@ -91,14 +164,30 @@ const ctaHref = whatsappLink(
     iconClose?.classList.toggle('hidden', !open);
   };
 
-  toggle?.addEventListener('click', () => {
-    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  panel?.querySelectorAll('[data-nav-link]').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+
+  // Desplegable de escritorio: hover/focus por CSS, clic y teclado por aquí.
+  document.querySelectorAll<HTMLElement>('[data-dropdown]').forEach((dd) => {
+    const btn = dd.querySelector<HTMLButtonElement>('[data-dropdown-toggle]');
+    const pnl = dd.querySelector<HTMLElement>('[data-dropdown-panel]');
+    const set = (open: boolean) => {
+      btn?.setAttribute('aria-expanded', String(open));
+      if (open) pnl?.setAttribute('data-open', '');
+      else pnl?.removeAttribute('data-open');
+    };
+    btn?.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    dd.addEventListener('mouseleave', () => set(false));
+    document.addEventListener('click', (e) => {
+      if (!dd.contains(e.target as Node)) set(false);
+    });
   });
-  panel?.querySelectorAll('[data-nav-link]').forEach((link) => {
-    link.addEventListener('click', () => setOpen(false));
-  });
+
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setOpen(false);
+    if (event.key !== 'Escape') return;
+    setOpen(false);
+    document.querySelectorAll('[data-dropdown-panel]').forEach((p) => p.removeAttribute('data-open'));
+    document.querySelectorAll('[data-dropdown-toggle]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
   });
 
   const onScroll = () => {

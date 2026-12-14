@@ -1,0 +1,36 @@
+---
+import Button from '../ui/Button.astro';
+import CheckMark from '../ui/CheckMark.astro';
+import { WHATSAPP_NUMBER } from '../../lib/constants';
+import { whatsappLink } from '../../lib/loan';
+import { withBase } from '../../lib/url';
+
+interface Props {
+  title?: string;
+  highlight?: string;
+  text?: string;
+  message?: string;
+}
+
+const {
+  title = '¿Listo para convertir tu patrimonio en',
+  highlight = 'solución',
+  text = 'Escríbenos y un asesor te acompaña desde el primer mensaje.',
+  message = 'Hola, quiero solicitar mi préstamo con garantía inmobiliaria con Convalor.',
+} = Astro.props;
+const href = whatsappLink(WHATSAPP_NUMBER, message);
+---
+
+<section class="on-dark relative isolate overflow-hidden bg-surface-ink py-24 text-white sm:py-32">
+  <CheckMark class="pointer-events-none absolute -right-16 -bottom-24 -z-10 h-[28rem] w-auto text-accent/10 sm:right-10" />
+  <div class="container-content text-center" data-reveal>
+    <h2 class="mx-auto max-w-3xl font-heading text-h2 font-bold">
+      {title} <span class="text-accent">{highlight}</span>?
+    </h2>
+    <p class="mx-auto mt-5 max-w-xl text-lead text-white/70">{text}</p>
+    <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+      <Button href={href} size="lg" icon="whatsapp" iconPosition="start" external>Solicita tu préstamo</Button>
+      <Button href={withBase('simulador')} variant="secondary" size="lg" icon="calculator" iconPosition="start">Simula tu pago</Button>
+    </div>
+  </div>
+</section>

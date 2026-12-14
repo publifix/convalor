@@ -1,22 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
+import HomeHero from '../components/sections/HomeHero.astro';
+import Audiences from '../components/sections/Audiences.astro';
+import StepsCompact from '../components/sections/StepsCompact.astro';
 import Calculadora from '../components/Calculadora.astro';
-import ComoFunciona from '../components/ComoFunciona.astro';
-import PorQueConvalor from '../components/PorQueConvalor.astro';
-import VocesReales from '../components/VocesReales.astro';
-import Respaldo from '../components/Respaldo.astro';
-import FAQ from '../components/FAQ.astro';
-import CTAFinal from '../components/CTAFinal.astro';
+import BenefitsBento from '../components/sections/BenefitsBento.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import FaqSection from '../components/sections/FaqSection.astro';
+import CTABand from '../components/sections/CTABand.astro';
 ---
 
 <BaseLayout>
-  <Hero />
-  <Calculadora />
-  <ComoFunciona />
-  <PorQueConvalor />
-  <VocesReales />
-  <Respaldo />
-  <FAQ />
-  <CTAFinal />
+  <HomeHero />
+  <Audiences number="01" />
+  <StepsCompact number="02" tone="muted" />
+  <Calculadora number="03" tone="light" />
+  <BenefitsBento number="04" />
+  <Testimonials number="05" />
+  <FaqSection number="06" limit={4} />
+  <CTABand />
 </BaseLayout>

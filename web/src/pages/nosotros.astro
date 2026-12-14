@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Section from '../components/ui/Section.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import CheckMark from '../components/ui/CheckMark.astro';
+import Respaldo from '../components/sections/Respaldo.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import asesoria from '../assets/photos/asesoria.jpg';
+import pareja from '../assets/photos/pareja-casa-nueva.jpg';
+import { VALUES } from '../data/content';
+---
+
+<BaseLayout
+  title="Nosotros — Convalor"
+  description="Convalor otorga préstamos con garantía inmobiliaria en Querétaro, con más de 11 años de experiencia en microfinanzas."
+>
+  <PageHero kicker="Nosotros" title="Convertimos patrimonio en liquidez real" crumbs={[{ label: 'Nosotros' }]} image={asesoria} imageAlt="Asesor de Convalor revisando opciones con una pareja" tone="navy">
+    Somos una institución de préstamos con garantía inmobiliaria en Querétaro. Nuestro trabajo es
+    que tu patrimonio te respalde cuando más lo necesitas, con procesos simples y acompañamiento
+    cercano.
+  </PageHero>
+
+  <!-- Misión y visión -->
+  <Section tone="light">
+    <div class="grid gap-5 md:grid-cols-2">
+      <article class="rounded-panel bg-surface-muted p-8 sm:p-12" data-reveal>
+        <p class="kicker"><span class="kicker-num">01</span><span class="h-px w-6 bg-current opacity-50"></span>Misión</p>
+        <p class="mt-6 font-heading text-h3 leading-snug font-semibold">
+          Ofrecer liquidez accesible respaldada por el patrimonio inmobiliario de nuestros clientes,
+          con procesos simples y acompañamiento cercano.
+        </p>
+      </article>
+      <article class="relative overflow-hidden rounded-panel bg-ink p-8 text-white sm:p-12" data-reveal style="--reveal-i:1">
+        <CheckMark class="absolute -right-6 -bottom-10 h-56 w-auto text-accent/15" />
+        <p class="kicker text-accent-text-inverse"><span class="kicker-num">02</span><span class="h-px w-6 bg-current opacity-50"></span>Visión</p>
+        <p class="relative mt-6 font-heading text-h3 leading-snug font-semibold">
+          Ser la institución de referencia en préstamos con garantía inmobiliaria en México,
+          reconocida por su solidez y transparencia.
+        </p>
+      </article>
+    </div>
+  </Section>
+
+  <!-- Valores -->
+  <Section tone="muted">
+    <SectionHeader number="03" kicker="Valores" title="Seis valores, una sola forma de trabajar" />
+    <ul class="mt-14 grid gap-px overflow-hidden rounded-panel bg-line-subtle ring-1 ring-line-subtle sm:grid-cols-2 lg:grid-cols-3">
+      {
+        VALUES.map((v, i) => (
+          <li class="group bg-surface p-8 transition hover:bg-surface-warm" data-reveal style={`--reveal-i:${i % 3}`}>
+            <span class="font-heading text-sm font-bold text-aqua-700 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="mt-4 flex items-center gap-3 font-heading text-h3 font-bold">
+              {v.name}
+              <CheckMark class="h-5 w-auto text-accent opacity-0 transition group-hover:opacity-100" />
+            </h3>
+            <p class="mt-2 text-fg-muted">{v.desc}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Respaldo number="04" />
+
+  <!-- Querétaro -->
+  <Section tone="light">
+    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <Image src={pareja} alt="Pareja en su casa nueva" class="aspect-[4/3] w-full rounded-panel object-cover" widths={[480, 720, 960]} sizes="(min-width: 1024px) 45vw, 92vw" quality={74} data-reveal />
+      <SectionHeader number="05" kicker="Querétaro" title="Elegimos Querétaro por su gente" align="left">
+        Gente que sabe remar contra corriente, que construye patrimonio con esfuerzo y que merece un
+        aliado claro cuando necesita ponerlo a trabajar.
+      </SectionHeader>
+    </div>
+  </Section>
+
+  <CTABand />
+</BaseLayout>

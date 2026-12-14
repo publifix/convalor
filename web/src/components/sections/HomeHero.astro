@@ -1,0 +1,140 @@
+---
+/**
+ * Hero del Inicio: fondo claro + arquitectura (Manual de Marca §06 y §07),
+ * tarjetas flotantes de "aprobado" y de simulación rápida.
+ */
+import { Image } from 'astro:assets';
+import casa from '../../assets/photos/casa-fachada.jpg';
+import Button from '../ui/Button.astro';
+import Chip from '../ui/Chip.astro';
+import Icon from '../ui/Icon.astro';
+import CheckMark from '../ui/CheckMark.astro';
+import { WHATSAPP_NUMBER } from '../../lib/constants';
+import { whatsappLink, monthlyPayment, formatCurrency, LOAN_RANGE, TERM_RANGE } from '../../lib/loan';
+import { withBase } from '../../lib/url';
+
+const whatsappHref = whatsappLink(WHATSAPP_NUMBER, 'Hola, quiero solicitar mi préstamo por WhatsApp con Convalor.');
+const pago = formatCurrency(monthlyPayment(LOAN_RANGE.default, TERM_RANGE.default));
+
+const stats = [
+  { value: '+11', label: 'años de experiencia' },
+  { value: '48 h', label: 'respuesta máxima' },
+  { value: '100%', label: 'digital' },
+];
+---
+
+<section id="inicio" class="relative isolate overflow-hidden bg-surface-warm">
+  <!-- Motivo V-check de fondo -->
+  <CheckMark class="pointer-events-none absolute top-10 -left-40 -z-10 h-[46rem] w-auto text-accent/[0.07] lg:-left-24" />
+  <div class="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-surface" aria-hidden="true"></div>
+
+  <div class="container-wide grid items-center gap-14 pt-10 pb-20 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-16 lg:pb-28">
+    <div class="max-w-2xl">
+      <div data-reveal><Chip tone="soft">Préstamos con garantía inmobiliaria</Chip></div>
+
+      <h1 class="mt-7 font-heading text-display font-bold" data-reveal style="--reveal-i:1">
+        Tu Patrimonio.<br />
+        <span class="relative inline-block">
+          Tu Solución.
+          <span class="hero-underline absolute -bottom-1 left-0 -z-10 h-[0.32em] w-full rounded-sm bg-accent" aria-hidden="true"></span>
+        </span>
+      </h1>
+
+      <p class="mt-7 max-w-xl text-lead text-fg-muted" data-reveal style="--reveal-i:2">
+        Convierte el valor de tu propiedad en liquidez real. Respuesta en máximo 48 horas, sin
+        letras chiquitas.
+      </p>
+
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row" data-reveal style="--reveal-i:3">
+        <Button href="#calculadora" size="lg" icon="arrow-down">Calcula tu préstamo</Button>
+        <Button href={whatsappHref} variant="ghost" size="lg" icon="whatsapp" iconPosition="start" external>
+          Solicita por WhatsApp
+        </Button>
+      </div>
+
+      <dl class="mt-12 grid max-w-lg grid-cols-3 divide-x divide-line" data-reveal style="--reveal-i:4">
+        {
+          stats.map((s) => (
+            <div class="px-4 first:pl-0">
+              <dt class="sr-only">{s.label}</dt>
+              <dd class="font-heading text-2xl font-bold tabular-nums sm:text-3xl">{s.value}</dd>
+              <dd class="mt-1 text-xs font-medium text-fg-subtle sm:text-sm">{s.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <!-- Composición visual -->
+    <div class="relative mx-auto w-full max-w-xl lg:max-w-none" data-reveal style="--reveal-i:2">
+      <div class="relative overflow-hidden rounded-panel bg-mist-100 shadow-float">
+        <Image
+          src={casa}
+          alt="Fachada de una casa moderna de líneas limpias"
+          class="aspect-[4/5] w-full object-cover sm:aspect-[5/5] lg:aspect-[4/5]"
+          widths={[480, 720, 960]}
+          sizes="(min-width: 1024px) 45vw, 92vw"
+          loading="eager"
+          fetchpriority="high"
+          quality={78}
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-navy/45 via-transparent to-transparent" aria-hidden="true"></div>
+      </div>
+
+      <!-- Tarjeta: aprobado -->
+      <div class="float-a absolute top-5 -left-3 flex items-center gap-3 rounded-2xl bg-white/95 py-3 pr-5 pl-3 shadow-float ring-1 ring-line-subtle backdrop-blur sm:top-8 sm:-left-8">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-ink">
+          <CheckMark class="h-5 w-auto text-accent" animate />
+        </span>
+        <span>
+          <span class="block text-sm font-semibold">Préstamo aprobado</span>
+          <span class="block text-xs text-fg-subtle">Respuesta en máximo 48 h</span>
+        </span>
+      </div>
+
+      <!-- Tarjeta: simulación rápida -->
+      <a
+        href={withBase('simulador')}
+        class="float-b group absolute -right-3 -bottom-8 w-[15.5rem] rounded-card bg-surface p-5 shadow-float ring-1 ring-line-subtle transition hover:-translate-y-1 sm:-right-6 sm:w-72"
+      >
+        <span class="flex items-center justify-between text-xs font-semibold tracking-[0.14em] text-fg-subtle uppercase">
+          Simulación rápida
+          <Icon name="arrow-up-right" class="h-4 w-4 text-aqua-700 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2.2} />
+        </span>
+        <span class="mt-4 flex items-baseline justify-between gap-2 text-sm text-fg-muted">
+          <span>{formatCurrency(LOAN_RANGE.default)}</span><span>{TERM_RANGE.default} meses</span>
+        </span>
+        <span class="mt-3 block h-1.5 overflow-hidden rounded-full bg-mist-100">
+          <span class="block h-full w-[40%] rounded-full bg-accent"></span>
+        </span>
+        <span class="mt-4 block text-xs text-fg-subtle">Pago mensual aproximado</span>
+        <span class="mt-1 block font-heading text-3xl font-bold tabular-nums">{pago}</span>
+      </a>
+
+      <!-- Sello de ciudad -->
+      <span class="absolute bottom-6 left-6 hidden items-center gap-2 rounded-control bg-white/15 px-3.5 py-1.5 text-xs font-semibold text-white ring-1 ring-white/30 backdrop-blur sm:inline-flex">
+        <Icon name="map-pin" class="h-3.5 w-3.5" /> Querétaro, México
+      </span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-underline {
+    transform-origin: left center;
+    animation: underline 900ms 500ms var(--ease-out-expo) both;
+  }
+  @keyframes underline {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .float-a { animation: float 7s ease-in-out infinite; }
+  .float-b { animation: float 8s 1s ease-in-out infinite; }
+  @keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-underline, .float-a, .float-b { animation: none; }
+  }
+</style>

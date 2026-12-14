@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import tienda from '../../assets/photos/negocio-tienda.jpg';
+import familia from '../../assets/photos/familia-hogar.jpg';
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Icon from '../ui/Icon.astro';
+import { withBase } from '../../lib/url';
+
+interface Props {
+  number?: string;
+}
+const { number } = Astro.props;
+
+const cards = [
+  {
+    href: withBase('soluciones/negocio'),
+    img: tienda,
+    alt: 'Emprendedora atendiendo su tienda por teléfono',
+    kicker: 'Para tu negocio',
+    title: 'Capital para crecer, sin esperar al banco',
+    uses: ['Capital de trabajo', 'Inventario o equipo', 'Expansión'],
+    pos: 'object-[60%_40%]',
+  },
+  {
+    href: withBase('soluciones/liquidez'),
+    img: familia,
+    alt: 'Familia en la sala de su casa',
+    kicker: 'Para una necesidad puntual',
+    title: 'Liquidez cuando más la necesitas',
+    uses: ['Gastos de salud', 'Ordenar tus deudas', 'Una oportunidad'],
+    pos: 'object-[50%_35%]',
+  },
+];
+---
+
+<Section tone="light">
+  <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <SectionHeader number={number} kicker="Para quién es" title="Un préstamo pensado para tu momento" align="left" />
+    <p class="max-w-sm text-fg-muted md:pb-2" data-reveal>
+      Emprendedores que no quieren esperar meses y propietarios que necesitan resolver hoy.
+    </p>
+  </div>
+
+  <div class="mt-14 grid gap-5 md:grid-cols-2">
+    {
+      cards.map((c, i) => (
+        <a
+          href={c.href}
+          class="group relative isolate flex min-h-[30rem] flex-col justify-end overflow-hidden rounded-panel p-7 text-white sm:min-h-[34rem] sm:p-10"
+          data-reveal
+          style={`--reveal-i:${i}`}
+        >
+          <Image
+            src={c.img}
+            alt={c.alt}
+            class:list={['absolute inset-0 -z-10 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]', c.pos]}
+            widths={[480, 720, 960, 1200]}
+            sizes="(min-width: 768px) 46vw, 92vw"
+            quality={72}
+          />
+          <div class="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/70 to-navy/0" aria-hidden="true" />
+          <p class="kicker text-accent-text-inverse">{c.kicker}</p>
+          <h3 class="mt-3 max-w-md font-heading text-h3 font-bold sm:text-[2rem] sm:leading-tight">{c.title}</h3>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {c.uses.map((u) => (
+              <li class="rounded-control bg-white/12 px-3.5 py-1.5 text-xs font-medium ring-1 ring-white/25 backdrop-blur">{u}</li>
+            ))}
+          </ul>
+          <span class="mt-8 inline-flex items-center gap-2 text-sm font-semibold">
+            Conoce más
+            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-ink transition group-hover:translate-x-1">
+              <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.4} />
+            </span>
+          </span>
+        </a>
+      ))
+    }
+  </div>
+</Section>

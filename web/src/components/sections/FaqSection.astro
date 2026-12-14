@@ -1,0 +1,31 @@
+---
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Accordion from '../ui/Accordion.astro';
+import Button from '../ui/Button.astro';
+import { FAQS, type FaqCategory } from '../../data/content';
+import { withBase } from '../../lib/url';
+
+interface Props {
+  number?: string;
+  limit?: number;
+  category?: FaqCategory;
+  tone?: 'light' | 'muted';
+  title?: string;
+}
+const { number, limit, category, tone = 'muted', title = 'Lo que todos preguntan, sin rodeos' } = Astro.props;
+let items = category ? FAQS.filter((f) => f.cat === category) : FAQS;
+if (limit) items = items.slice(0, limit);
+---
+
+<Section id="preguntas-frecuentes" tone={tone}>
+  <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+    <div>
+      <SectionHeader number={number} kicker="Preguntas frecuentes" title={title} align="left" />
+      <div class="mt-8" data-reveal>
+        <Button href={withBase('preguntas-frecuentes')} variant="ghost" icon="arrow-right">Ver todas las preguntas</Button>
+      </div>
+    </div>
+    <Accordion items={items} />
+  </div>
+</Section>
