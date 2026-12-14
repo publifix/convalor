@@ -1,23 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
 ---
 
 <BaseLayout title="Aviso de privacidad — Convalor" description="Aviso de privacidad de Convalor.">
-  <Header />
-  <main class="mx-auto max-w-3xl px-5 py-24 sm:px-8">
-    <p class="kicker">Legal</p>
-    <h1 class="mt-4 font-heading text-3xl font-bold text-ink sm:text-4xl">Aviso de privacidad</h1>
-    <p class="mt-6 leading-relaxed text-mist-700">
-      Este aviso de privacidad está pendiente de redacción y validación legal. No debe
-      considerarse vigente ni publicarse hasta que el equipo jurídico de Convalor confirme su
-      contenido final.
-    </p>
-    <p class="mt-4 leading-relaxed text-mist-700">
+  <div class="mx-auto max-w-prose px-5 py-20 sm:px-8 sm:py-28">
+    <SectionHeader kicker="Legal" title="Aviso de privacidad" align="left" as="h1" />
+    <div class="mt-8 space-y-4 leading-relaxed text-fg-muted">
+      <p>
+        Este aviso de privacidad está pendiente de redacción y validación legal. No debe
+        considerarse vigente ni publicarse hasta que el equipo jurídico de Convalor confirme su
+        contenido final.
+      </p>
       <!-- TODO(convalor): sustituir este marcador por el aviso de privacidad real antes de publicar el sitio. -->
-      Para dudas sobre el tratamiento de tus datos personales, contáctanos directamente.
-    </p>
-  </main>
-  <Footer />
+      <p>Para dudas sobre el tratamiento de tus datos personales, contáctanos directamente.</p>
+    </div>
+  </div>
 </BaseLayout>

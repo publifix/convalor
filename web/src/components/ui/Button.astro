@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+import type { IconName } from '../../lib/icons';
+
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost' | 'dark';
+  size?: 'sm' | 'md' | 'lg';
+  icon?: IconName;
+  iconPosition?: 'start' | 'end';
+  external?: boolean;
+  type?: 'button' | 'submit';
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  icon,
+  iconPosition = 'end',
+  external = false,
+  type = 'button',
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const classes = [`btn-${variant}`, size !== 'md' && `btn-${size}`, className]
+  .filter(Boolean)
+  .join(' ');
+const iconClass = size === 'lg' ? 'h-5 w-5' : 'h-4 w-4';
+const externalAttrs = external ? { target: '_blank', rel: 'noopener' } : {};
+---
+
+{
+  href ? (
+    <a href={href} class={classes} {...externalAttrs} {...rest}>
+      {icon && iconPosition === 'start' && <Icon name={icon} class={iconClass} strokeWidth={2.2} />}
+      <slot />
+      {icon && iconPosition === 'end' && <Icon name={icon} class={iconClass} strokeWidth={2.2} />}
+    </a>
+  ) : (
+    <button type={type} class={classes} {...rest}>
+      {icon && iconPosition === 'start' && <Icon name={icon} class={iconClass} strokeWidth={2.2} />}
+      <slot />
+      {icon && iconPosition === 'end' && <Icon name={icon} class={iconClass} strokeWidth={2.2} />}
+    </button>
+  )
+}

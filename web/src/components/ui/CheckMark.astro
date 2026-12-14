@@ -1,0 +1,40 @@
+---
+/**
+ * La V-check del logotipo como motivo gráfico ("aprobado, con valor, sí").
+ * animate = se dibuja al entrar en pantalla.
+ */
+interface Props {
+  class?: string;
+  animate?: boolean;
+}
+const { class: className = 'h-6 w-auto text-accent', animate = false } = Astro.props;
+---
+
+<svg
+  class:list={[className, animate && 'check-draw']}
+  viewBox="522.59 8.12 220.30 267.76"
+  fill="currentColor"
+  aria-hidden="true"
+  data-reveal={animate ? '' : undefined}
+>
+  <path
+    fill-rule="evenodd"
+    d="M740.89 10.12L697.98 10.12L600.44 228.37L564.76 138.12L524.59 138.12L578.27 273.88L623.01 273.88Z"
+  ></path>
+</svg>
+
+<style>
+  :global(.js) .check-draw {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: inset(0 100% 0 0);
+  }
+  :global(.js) .check-draw:global(.is-visible) {
+    animation: var(--animate-draw-check);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .check-draw {
+      clip-path: none;
+    }
+  }
+</style>

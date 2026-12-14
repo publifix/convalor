@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  quote: string;
+  name?: string;
+  detail?: string;
+  tone?: 'muted' | 'navy';
+  index?: number;
+}
+const { quote, name, detail, tone = 'muted', index = 0 } = Astro.props;
+const dark = tone === 'navy';
+---
+
+<figure
+  class:list={[
+    'flex h-full flex-col justify-between rounded-card p-8 sm:p-10',
+    dark ? 'bg-surface-inverse text-white' : 'bg-surface-muted',
+  ]}
+  data-reveal
+  style={`--reveal-i:${index}`}
+>
+  <div>
+    <Icon name="quote" class:list={['h-8 w-8', dark ? 'text-accent' : 'text-aqua-300']} />
+    <blockquote class="mt-5 font-heading text-xl leading-snug font-medium sm:text-2xl">
+      {quote}
+    </blockquote>
+  </div>
+  {
+    (name || detail) && (
+      <figcaption class="mt-8 flex items-center gap-3 text-sm">
+        <span class="h-px w-6 bg-accent" aria-hidden="true" />
+        {name && <span class="font-semibold">{name}</span>}
+        {detail && <span class={dark ? 'text-white/60' : 'text-fg-subtle'}>{detail}</span>}
+      </figcaption>
+    )
+  }
+</figure>

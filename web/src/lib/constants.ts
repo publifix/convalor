@@ -1,3 +1,5 @@
+import { withBase } from './url';
+
 export const BRAND = {
   name: 'Convalor',
   tagline: 'Tu Patrimonio. Tu Solución.',
@@ -5,11 +7,11 @@ export const BRAND = {
 };
 
 /**
- * TODO(convalor): número real de WhatsApp del equipo comercial.
- * No se proporcionó en el brief ni en el Manual de Marca — sustituir antes de publicar.
- * Formato: código de país + lada + número, sin espacios ni signos (ej. 524421234567).
+ * WhatsApp del equipo comercial (confirmado por Convalor, dic 2026: 442 817 2372).
+ * Formato wa.me: código de país + número, sin espacios ni signos.
  */
-export const WHATSAPP_NUMBER = '524420000000';
+export const WHATSAPP_NUMBER = '524428172372';
+export const WHATSAPP_DISPLAY = '442 817 2372';
 
 export const CONTACT = {
   // TODO(convalor): dirección exacta de la oficina — solo se confirmó la ciudad.
@@ -18,18 +20,21 @@ export const CONTACT = {
   email: 'hola@convalor.mx',
 };
 
+/** Enlaces a secciones de la página de inicio; funcionan desde cualquier página. */
+const home = (hash: string) => `${withBase('')}#${hash}`;
+
 export const NAV_LINKS = [
-  { label: 'Inicio', href: '#inicio' },
-  { label: 'Cómo funciona', href: '#como-funciona' },
-  { label: 'Calculadora', href: '#calculadora' },
-  { label: 'Nosotros', href: '#nosotros' },
-  { label: 'Preguntas frecuentes', href: '#preguntas-frecuentes' },
-  { label: 'Contacto', href: '#contacto' },
+  { label: 'Cómo funciona', href: home('como-funciona') },
+  { label: 'Calculadora', href: home('calculadora') },
+  { label: 'Nosotros', href: home('nosotros') },
+  { label: 'Preguntas', href: home('preguntas-frecuentes') },
+  { label: 'Contacto', href: home('contacto') },
 ] as const;
 
-// TODO(convalor): perfiles reales de redes sociales — placeholders hasta tenerlos.
+/** Perfiles oficiales confirmados por Convalor (dic 2026). */
 export const SOCIAL_LINKS = [
-  { label: 'Facebook', href: '#', icon: 'facebook' },
-  { label: 'Instagram', href: '#', icon: 'instagram' },
-  { label: 'LinkedIn', href: '#', icon: 'linkedin' },
+  { label: 'Facebook', href: 'https://www.facebook.com/prestamoconvalor', icon: 'facebook' },
+  { label: 'Instagram', href: 'https://www.instagram.com/prestamoconvalor', icon: 'instagram' },
 ] as const;
+
+export const SOCIAL_HANDLE = '@prestamoconvalor';

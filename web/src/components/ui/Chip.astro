@@ -1,0 +1,31 @@
+---
+/**
+ * Chip de pilar — mismo lenguaje que las plantillas de redes (isotipo + etiqueta en mayúsculas).
+ */
+import Logo from './Logo.astro';
+
+interface Props {
+  tone?: 'ink' | 'aqua' | 'soft' | 'glass';
+  isotipo?: boolean;
+  class?: string;
+}
+
+const { tone = 'ink', isotipo = true, class: className = '' } = Astro.props;
+const toneClass = {
+  ink: 'bg-ink text-mist-50',
+  aqua: 'bg-accent text-ink',
+  soft: 'bg-accent-soft text-accent-text',
+  glass: 'bg-white/10 text-white ring-1 ring-white/20 backdrop-blur',
+}[tone];
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-2 rounded-control px-3.5 py-1.5 text-[0.6875rem] font-semibold tracking-[0.14em] uppercase',
+    toneClass,
+    className,
+  ]}
+>
+  {isotipo && <Logo variant="isotipo" class="h-3 w-auto" />}
+  <slot />
+</span>

@@ -1,0 +1,50 @@
+---
+/**
+ * Contenedor de sección con los 4 tonos del sistema.
+ * light = blanco · muted = gris 100 · warm = blanco cálido · navy = institucional · ink = negro
+ */
+interface Props {
+  id?: string;
+  tone?: 'light' | 'muted' | 'warm' | 'navy' | 'ink';
+  width?: 'content' | 'wide' | 'full';
+  spacing?: 'sm' | 'md' | 'lg';
+  class?: string;
+  labelledby?: string;
+}
+
+const {
+  id,
+  tone = 'light',
+  width = 'content',
+  spacing = 'md',
+  class: className = '',
+  labelledby,
+} = Astro.props;
+
+const toneClass = {
+  light: 'bg-surface text-fg',
+  muted: 'bg-surface-muted text-fg',
+  warm: 'bg-surface-warm text-fg',
+  navy: 'on-dark bg-surface-inverse text-fg-inverse',
+  ink: 'on-dark bg-surface-ink text-fg-inverse',
+}[tone];
+
+const spacingClass = {
+  sm: 'py-14 sm:py-16',
+  md: 'py-20 sm:py-28',
+  lg: 'py-24 sm:py-32 lg:py-40',
+}[spacing];
+
+const widthClass = { content: 'container-content', wide: 'container-wide', full: '' }[width];
+---
+
+<section
+  id={id}
+  class:list={['relative isolate', toneClass, spacingClass, className]}
+  aria-labelledby={labelledby}
+>
+  <slot name="background" />
+  <div class={widthClass}>
+    <slot />
+  </div>
+</section>

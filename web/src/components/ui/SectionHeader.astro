@@ -1,0 +1,51 @@
+---
+/**
+ * Encabezado editorial de sección: número + kicker, título y bajada.
+ * La numeración 01, 02, 03 viene del manual de marca y del manual de redes.
+ */
+interface Props {
+  number?: string;
+  kicker: string;
+  title?: string;
+  id?: string;
+  align?: 'left' | 'center';
+  as?: 'h1' | 'h2';
+  class?: string;
+}
+
+const { number, kicker, title, id, align = 'center', as: Tag = 'h2', class: className = '' } =
+  Astro.props;
+const centered = align === 'center';
+const hasIntro = Astro.slots.has('default');
+---
+
+<header
+  class:list={['max-w-2xl', centered && 'mx-auto text-center', className]}
+  data-reveal
+>
+  <p class:list={['kicker', centered && 'justify-center']}>
+    {number && <span class="kicker-num">{number}</span>}
+    {number && <span class="h-px w-6 bg-current opacity-50" aria-hidden="true" />}
+    <span>{kicker}</span>
+  </p>
+  {
+    title && (
+      <Tag
+        id={id}
+        class:list={[
+          'mt-4 font-heading font-bold',
+          Tag === 'h1' ? 'text-h1' : 'text-h2',
+        ]}
+      >
+        {title}
+      </Tag>
+    )
+  }
+  {
+    hasIntro && (
+      <div class="mt-5 text-lead text-fg-muted [.on-dark_&]:text-white/75">
+        <slot />
+      </div>
+    )
+  }
+</header>

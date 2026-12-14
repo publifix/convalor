@@ -1,0 +1,36 @@
+---
+/**
+ * Botón flotante de WhatsApp (escritorio) + barra fija inferior (móvil).
+ */
+import Icon from './Icon.astro';
+import { WHATSAPP_NUMBER } from '../../lib/constants';
+import { whatsappLink } from '../../lib/loan';
+import { withBase } from '../../lib/url';
+
+const href = whatsappLink(WHATSAPP_NUMBER, 'Hola, quiero información sobre un préstamo con Convalor.');
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener"
+  aria-label="Escríbenos por WhatsApp"
+  class="fixed right-6 bottom-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-accent text-ink shadow-aqua transition duration-300 hover:scale-105 hover:bg-accent-hover md:flex"
+>
+  <Icon name="whatsapp" class="h-7 w-7" />
+</a>
+
+<div
+  class="fixed inset-x-0 bottom-0 z-40 border-t border-line-subtle bg-white/95 px-4 pt-3 backdrop-blur md:hidden"
+  style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));"
+>
+  <div class="grid grid-cols-2 gap-3">
+    <a href={`${withBase('')}#calculadora`} class="btn-ghost btn-sm">
+      <Icon name="calculator" class="h-4 w-4" /> Calcular
+    </a>
+    <a href={href} target="_blank" rel="noopener" class="btn-primary btn-sm">
+      <Icon name="whatsapp" class="h-4 w-4" /> WhatsApp
+    </a>
+  </div>
+</div>
+<div class="h-[76px] md:hidden" aria-hidden="true"></div>
