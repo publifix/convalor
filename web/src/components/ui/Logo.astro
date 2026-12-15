@@ -2,11 +2,14 @@
 /**
  * Logotipo oficial (vectores normalizados del Logo Kit v1).
  * Manual de Marca §02: tamaño mínimo 120 px digital; por debajo usar variant="isotipo".
+ *
+ * El logo completo se sirve como archivo SVG (<img>), que el navegador guarda en caché entre
+ * páginas; incrustarlo agregaba ~20–40 KB a cada HTML. El isotipo es mínimo y va en línea.
  */
-import color from '../../assets/logo/convalor-logo-sin-tagline-color.svg?raw';
-import negativo from '../../assets/logo/convalor-logo-sin-tagline-negativo.svg?raw';
-import colorTagline from '../../assets/logo/convalor-logo-tagline-color.svg?raw';
-import negativoTagline from '../../assets/logo/convalor-logo-tagline-negativo.svg?raw';
+import color from '../../assets/logo/convalor-logo-sin-tagline-color.svg?url';
+import negativo from '../../assets/logo/convalor-logo-sin-tagline-negativo.svg?url';
+import colorTagline from '../../assets/logo/convalor-logo-tagline-color.svg?url';
+import negativoTagline from '../../assets/logo/convalor-logo-tagline-negativo.svg?url';
 import isotipo from '../../assets/logo/convalor-isotipo-aqua.svg?raw';
 
 interface Props {
@@ -14,26 +17,17 @@ interface Props {
   tagline?: boolean;
   variant?: 'logo' | 'isotipo';
   class?: string;
+  /** Texto alternativo; vacío si el logo es decorativo (p. ej. dentro de un enlace con aria-label). */
+  alt?: string;
 }
 
-const { tone = 'color', tagline = false, variant = 'logo', class: className = 'h-8 w-auto' } =
-  Astro.props;
+const { tone = 'color', tagline = false, variant = 'logo', class: className = 'h-8 w-auto', alt = 'Convalor' } = Astro.props;
 
-const svg =
-  variant === 'isotipo'
-    ? isotipo
-    : tone === 'negativo'
-      ? tagline
-        ? negativoTagline
-        : negativo
-      : tagline
-        ? colorTagline
-        : color;
+const src = tone === 'negativo' ? (tagline ? negativoTagline : negativo) : tagline ? colorTagline : color;
+// Proporciones de los viewBox del kit (evitan saltos de diseño al cargar).
+const [w, h] = tagline ? [1114, 369] : [1114, 272];
 
-// Quita width/height fijos para que el tamaño lo controle la clase.
-const html = svg
-  .replace(/\s(width|height)="[^"]*"/g, '')
-  .replace('<svg', `<svg class="${className}" focusable="false"`);
+const iso = isotipo.replace(/\s(width|height)="[^"]*"/g, '').replace('<svg', `<svg class="${className}" focusable="false"`);
 ---
 
-<Fragment set:html={html} />
+{variant === 'isotipo' ? <Fragment set:html={iso} /> : <img src={src} alt={alt} width={w} height={h} class={className} decoding="async" />}
