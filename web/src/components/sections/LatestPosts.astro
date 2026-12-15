@@ -1,0 +1,30 @@
+---
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Button from '../ui/Button.astro';
+import PostCard from '../blog/PostCard.astro';
+import { getPosts } from '../../lib/blog';
+import { withBase } from '../../lib/url';
+
+interface Props {
+  number?: string;
+}
+const { number } = Astro.props;
+const posts = (await getPosts()).slice(0, 3);
+---
+
+{
+  posts.length > 0 && (
+    <Section tone="light">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <SectionHeader number={number} kicker="Aprende · Blog" title="Finanzas claras, cada semana" align="left" />
+        <div data-reveal>
+          <Button href={withBase('blog')} variant="ghost" icon="arrow-right">Ver el blog</Button>
+        </div>
+      </div>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map((p, i) => <PostCard post={p} index={i} />)}
+      </div>
+    </Section>
+  )
+}

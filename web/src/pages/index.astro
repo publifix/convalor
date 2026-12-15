@@ -8,15 +8,19 @@ import BenefitsBento from '../components/sections/BenefitsBento.astro';
 import Testimonials from '../components/sections/Testimonials.astro';
 import FaqSection from '../components/sections/FaqSection.astro';
 import CTABand from '../components/sections/CTABand.astro';
+import CriptoTeaser from '../components/sections/CriptoTeaser.astro';
+import LatestPosts from '../components/sections/LatestPosts.astro';
 ---
 
 <BaseLayout>
   <HomeHero />
   <Audiences number="01" />
+  <CriptoTeaser />
   <StepsCompact number="02" tone="muted" />
   <Calculadora number="03" tone="light" />
   <BenefitsBento number="04" />
   <Testimonials number="05" />
-  <FaqSection number="06" limit={4} />
+  <LatestPosts number="06" />
+  <FaqSection number="07" limit={4} />
   <CTABand />
 </BaseLayout>

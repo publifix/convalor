@@ -1,0 +1,25 @@
+---
+import { existsSync } from 'node:fs';
+import { withBase } from '../../lib/url';
+
+interface Props {
+  name: string;
+  title?: string;
+}
+const { name, title = 'Video de Convalor' } = Astro.props;
+// Portada: WebP si existe (más ligera), si no la JPG que acompaña a cada reel.
+const poster = existsSync(new URL(`../../../public/reels/${name}.webp`, import.meta.url)) ? `${name}.webp` : `${name}.jpg`;
+---
+
+<figure class="mx-auto w-full max-w-[22rem]">
+  <video
+    class="aspect-[9/16] w-full rounded-card bg-ink object-cover shadow-float"
+    src={withBase(`reels/${name}.mp4`)}
+    poster={withBase(`reels/${poster}`)}
+    controls
+    playsinline
+    preload="none"
+    aria-label={title}
+  ></video>
+  <figcaption class="mt-3 text-center text-xs text-fg-subtle">También en Instagram y Facebook @prestamoconvalor</figcaption>
+</figure>

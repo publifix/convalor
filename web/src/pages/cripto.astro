@@ -1,0 +1,299 @@
+---
+/**
+ * Cripto Convalor — PROPUESTA de página (dic 2026).
+ * Textos, tasas, LTV y activos aceptados son propuesta de Convalor Marketing y deben
+ * validarse con el cliente y con el área legal/regulatoria antes de lanzar.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Chip from '../components/ui/Chip.astro';
+import Icon from '../components/ui/Icon.astro';
+import Button from '../components/ui/Button.astro';
+import Accordion from '../components/ui/Accordion.astro';
+import CheckMark from '../components/ui/CheckMark.astro';
+import CryptoOrbit from '../components/cripto/CryptoOrbit.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { WHATSAPP_NUMBER } from '../lib/constants';
+import { whatsappLink, formatCurrency } from '../lib/loan';
+import { withBase } from '../lib/url';
+import type { IconName } from '../lib/icons';
+
+const wa = whatsappLink(WHATSAPP_NUMBER, 'Hola, quiero información sobre Cripto Convalor (préstamo con criptomonedas como garantía).');
+
+// TODO(convalor): confirmar activos aceptados y % de préstamo sobre el valor (LTV) por activo.
+const ASSETS = [
+  { id: 'btc', name: 'Bitcoin', symbol: 'BTC', glyph: '₿', ltv: 0.5 },
+  { id: 'eth', name: 'Ethereum', symbol: 'ETH', glyph: 'Ξ', ltv: 0.45 },
+  { id: 'usd', name: 'Stablecoins', symbol: 'USDT · USDC', glyph: '$', ltv: 0.7 },
+];
+const DEFAULT_VALUE = 500_000;
+
+const benefits: { icon: IconName; title: string; desc: string }[] = [
+  { icon: 'lock', title: 'No vendes tus criptos', desc: 'Las dejas como garantía y siguen siendo tuyas. Al liquidar, te las regresamos completas.' },
+  { icon: 'coin', title: 'Recibes pesos', desc: 'Liquidez en pesos mexicanos para tu negocio o tus planes, sin salir del mercado.' },
+  { icon: 'shield', title: 'Custodia segura', desc: 'Tu garantía queda resguardada durante todo el préstamo, con reportes claros de su valor.' },
+  { icon: 'clock', title: 'Rápido y digital', desc: 'Solicitud en línea, asesor por WhatsApp y respuesta ágil.' },
+];
+
+const steps = [
+  { n: '01', title: 'Simula y solicita', desc: 'Calcula cuánto podrías recibir y envía tu solicitud en minutos.' },
+  { n: '02', title: 'Deposita tu garantía', desc: 'Transfieres tus criptomonedas a la custodia indicada. Te confirmamos su recepción.' },
+  { n: '03', title: 'Recibe tus pesos', desc: 'Depositamos el préstamo en pesos a tu cuenta, con condiciones claras desde el inicio.' },
+  { n: '04', title: 'Paga y recupera', desc: 'Al liquidar tu préstamo, te devolvemos tus criptomonedas completas.' },
+];
+
+const faq = [
+  { q: '¿Qué criptomonedas aceptan como garantía?', a: 'La propuesta inicial contempla Bitcoin, Ethereum y stablecoins como USDT o USDC. La lista final se confirma al lanzamiento.' },
+  { q: '¿Cuánto me pueden prestar?', a: 'Un porcentaje del valor de tu garantía, que depende del activo. Usa el simulador para ver una estimación; las condiciones finales se confirman en tu solicitud.' },
+  { q: '¿Qué pasa si el precio de mi cripto baja?', a: 'Te avisamos con anticipación si el valor de tu garantía se acerca al nivel mínimo, para que puedas abonar al préstamo o agregar garantía. Si no se repone, una parte de la garantía podría venderse para cubrir el préstamo. Te lo explicamos todo antes de firmar.' },
+  { q: '¿Y si el precio sube?', a: 'Tus criptomonedas siguen siendo tuyas. Al liquidar el préstamo te las regresamos completas, con el valor que tengan en ese momento.' },
+  { q: '¿Puedo liquidar antes?', a: 'Sí. Al pagar el total recuperas tu garantía. Te explicamos las condiciones exactas antes de firmar.' },
+];
+---
+
+<BaseLayout
+  title="Cripto Convalor — Préstamos en pesos con tus criptomonedas como garantía"
+  description="Obtén liquidez en pesos usando tus criptomonedas como garantía, sin venderlas. Al liquidar, recuperas tus criptos. Próximamente con Convalor."
+>
+  <!-- Hero -->
+  <section class="on-dark relative isolate overflow-hidden bg-surface-ink text-white">
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_75%_40%,rgb(1_199_184/0.18),transparent_70%)]" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10 opacity-[0.07] [background-image:linear-gradient(rgb(255_255_255)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255)_1px,transparent_1px)] [background-size:56px_56px]" aria-hidden="true"></div>
+    <div class="container-wide grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.05fr_1fr]">
+      <div class="max-w-2xl">
+        <nav aria-label="Migas de pan" class="mb-8 text-xs font-medium text-white/55" data-reveal>
+          <a href={withBase('')} class="hover:underline">Inicio</a> <span aria-hidden="true">→</span> Soluciones <span aria-hidden="true">→</span> <span class="text-white" aria-current="page">Cripto Convalor</span>
+        </nav>
+        <div class="flex flex-wrap items-center gap-2" data-reveal>
+          <Chip tone="aqua">Cripto Convalor</Chip>
+          <span class="rounded-control px-3 py-1.5 text-[0.6875rem] font-semibold tracking-[0.14em] text-white/70 uppercase ring-1 ring-white/20">Próximamente</span>
+        </div>
+        <h1 class="mt-7 font-heading text-display font-bold" data-reveal style="--reveal-i:1">
+          Tus criptos respaldan. <span class="text-accent">Tú recibes pesos.</span>
+        </h1>
+        <p class="mt-7 max-w-xl text-lead text-white/75" data-reveal style="--reveal-i:2">
+          Obtén liquidez en pesos usando tus criptomonedas como garantía, sin venderlas. Cuando
+          terminas de pagar, recuperas tus criptos completas.
+        </p>
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row" data-reveal style="--reveal-i:3">
+          <Button href="#simulador-cripto" size="lg" icon="calculator" iconPosition="start">Calcula tu préstamo</Button>
+          <Button href={wa} variant="secondary" size="lg" icon="whatsapp" iconPosition="start" external>Quiero información</Button>
+        </div>
+        <ul class="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/75" data-reveal style="--reveal-i:4">
+          {['Sin vender tus criptos', 'Préstamo en pesos', 'Recuperas tu garantía'].map((t) => (
+            <li class="flex items-center gap-2"><Icon name="check" class="h-4 w-4 text-accent" strokeWidth={2.6} />{t}</li>
+          ))}
+        </ul>
+      </div>
+      <div data-reveal style="--reveal-i:2"><CryptoOrbit /></div>
+    </div>
+  </section>
+
+  <!-- Beneficios -->
+  <Section tone="light">
+    <div class="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+      <SectionHeader number="01" kicker="Por qué Cripto Convalor" title="No vendas. Respalda." align="left">
+        Vender tus criptos para conseguir pesos significa salir del mercado. Con Cripto Convalor
+        las conservas y obtienes la liquidez que necesitas hoy.
+      </SectionHeader>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {benefits.map((b, i) => (
+          <article class="rounded-card bg-surface-muted p-7" data-reveal style={`--reveal-i:${i % 2}`}>
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-ink text-accent"><Icon name={b.icon} /></span>
+            <h3 class="mt-5 font-heading text-lg font-semibold">{b.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-fg-muted">{b.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- Simulador de garantía -->
+  <section id="simulador-cripto" class="relative overflow-hidden bg-surface-muted py-20 sm:py-28">
+    <div class="container-content">
+      <SectionHeader number="02" kicker="Simulador" title="¿Cuánto podrías recibir?">
+        Elige tu criptomoneda y el valor de lo que dejarías en garantía.
+      </SectionHeader>
+
+      <div class="mx-auto mt-14 grid max-w-4xl overflow-hidden rounded-panel bg-surface shadow-float ring-1 ring-line-subtle lg:grid-cols-[1.15fr_1fr]">
+        <div class="p-6 sm:p-10">
+          <p class="text-sm font-semibold">Tu garantía</p>
+          <div class="mt-3 grid grid-cols-3 gap-2" role="radiogroup" aria-label="Criptomoneda en garantía">
+            {ASSETS.map((a, i) => (
+              <button
+                type="button"
+                role="radio"
+                aria-checked={i === 0 ? 'true' : 'false'}
+                data-asset={a.id}
+                data-ltv={a.ltv}
+                data-name={a.name}
+                class="flex flex-col items-center gap-1 rounded-2xl border-2 border-line px-2 py-3 text-center transition hover:border-aqua-700 aria-checked:border-accent aria-checked:bg-accent-soft"
+              >
+                <span class="font-heading text-xl font-bold">{a.glyph}</span>
+                <span class="text-xs font-semibold">{a.name}</span>
+                <span class="text-[0.625rem] text-fg-subtle">{a.symbol}</span>
+              </button>
+            ))}
+          </div>
+
+          <div class="mt-9">
+            <div class="flex items-baseline justify-between gap-3">
+              <label for="cripto-valor" class="text-sm font-semibold">Valor de tu garantía</label>
+              <span id="cripto-valor-txt" class="shrink-0 font-heading text-2xl font-bold whitespace-nowrap tabular-nums sm:text-3xl">{formatCurrency(DEFAULT_VALUE)}</span>
+            </div>
+            <input id="cripto-valor" type="range" min="50000" max="5000000" step="10000" value={DEFAULT_VALUE} class="crypto-range mt-4 w-full" />
+            <div class="mt-2 flex justify-between text-xs font-medium text-fg-subtle"><span>$50,000</span><span>$5,000,000</span></div>
+          </div>
+        </div>
+
+        <div class="on-dark flex flex-col justify-between bg-surface-ink p-6 text-white sm:p-10">
+          <div>
+            <p class="text-sm font-medium text-white/70">Podrías recibir hasta</p>
+            <p id="cripto-prestamo" class="mt-3 font-heading text-4xl font-bold text-accent tabular-nums sm:text-5xl">{formatCurrency(DEFAULT_VALUE * ASSETS[0].ltv)}</p>
+            <p class="mt-2 text-sm text-white/70">en pesos · <span id="cripto-ltv">{Math.round(ASSETS[0].ltv * 100)}</span>% del valor de tu garantía</p>
+            <div class="mt-6 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+              <p class="flex items-center gap-2 text-xs font-semibold text-white/80"><Icon name="bell" class="h-4 w-4 text-alert" /> Aviso preventivo</p>
+              <p class="mt-1 text-xs leading-relaxed text-white/60">Si tu garantía baja a <span id="cripto-alerta" class="font-semibold text-white">{formatCurrency(DEFAULT_VALUE * ASSETS[0].ltv * 1.5)}</span>, te avisamos para que abones o agregues garantía.</p>
+            </div>
+            <p class="mt-5 text-legal text-white/65">Valores de referencia de la propuesta. No representan una oferta de crédito.</p>
+          </div>
+          <a id="cripto-cta" href={wa} target="_blank" rel="noopener" class="btn-primary mt-8 w-full">Quiero este préstamo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <Section tone="light">
+    <SectionHeader number="03" kicker="Cómo funciona" title="De criptos a pesos, en 4 pasos" />
+    <ol class="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((s, i) => (
+        <li class="relative rounded-card bg-surface-muted p-7" data-reveal style={`--reveal-i:${i}`}>
+          <span class="font-heading text-4xl font-bold text-aqua-700">{s.n}</span>
+          <h3 class="mt-8 font-heading text-lg font-semibold">{s.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-fg-muted">{s.desc}</p>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <!-- Vender vs respaldar -->
+  <Section tone="ink">
+    <SectionHeader number="04" kicker="Compara" title="Vender tus criptos vs. Cripto Convalor" />
+    <div class="mt-14 grid gap-5 md:grid-cols-2">
+      <div class="rounded-panel p-8 ring-1 ring-line-inverse sm:p-10" data-reveal>
+        <p class="text-xs font-semibold tracking-[0.16em] text-white/50 uppercase">Si vendes</p>
+        <ul class="mt-6 space-y-4 text-white/75">
+          {['Sales del mercado', 'Si el precio sube, ya no te beneficia', 'Para volver a entrar, compras de nuevo'].map((t) => (
+            <li class="flex gap-3"><Icon name="close" class="mt-0.5 h-5 w-5 shrink-0 text-white/40" />{t}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="relative overflow-hidden rounded-panel bg-accent p-8 text-ink sm:p-10" data-reveal style="--reveal-i:1">
+        <CheckMark class="absolute -right-6 -bottom-8 h-44 w-auto text-ink/10" />
+        <p class="text-xs font-semibold tracking-[0.16em] text-ink/60 uppercase">Con Cripto Convalor</p>
+        <ul class="relative mt-6 space-y-4 font-medium">
+          {['Conservas tus criptomonedas', 'Si el precio sube, sigue siendo tuyo', 'Recibes pesos hoy y recuperas tu garantía al liquidar'].map((t) => (
+            <li class="flex gap-3"><Icon name="check" class="mt-0.5 h-5 w-5 shrink-0" strokeWidth={2.6} />{t}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Transparencia -->
+  <Section tone="warm">
+    <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <SectionHeader number="05" kicker="Lo que tienes que saber" title="Claridad antes que promesas" align="left">
+        Las criptomonedas cambian de precio todos los días. Por eso te explicamos desde el inicio
+        cómo funciona tu garantía y qué pasa en cada escenario.
+      </SectionHeader>
+      <Accordion items={faq} />
+    </div>
+  </Section>
+
+  <!-- Contacto -->
+  <Section tone="light">
+    <div class="mx-auto max-w-3xl">
+      <ContactForm id="cripto" title="Sé de los primeros en usar Cripto Convalor" intro="Déjanos tus datos y te avisamos por WhatsApp en cuanto esté disponible." options={['Cripto Convalor', 'Mi negocio', 'Una necesidad puntual', 'Otra']} context="Cripto Convalor" />
+      <p class="mt-8 text-center text-legal text-fg-subtle">
+        Cripto Convalor es un producto en preparación. Las condiciones, los activos aceptados y los
+        porcentajes mostrados son de referencia y están sujetos a validación. Convalor no ofrece
+        asesoría de inversión en criptomonedas.
+      </p>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .crypto-range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 999px;
+    background: #c9cfd1;
+  }
+  .crypto-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 26px;
+    width: 26px;
+    border-radius: 999px;
+    background: #fff;
+    border: 3px solid #01c7b8;
+    box-shadow: 0 6px 16px -4px rgb(10 31 46 / 0.45);
+    cursor: pointer;
+  }
+  .crypto-range::-moz-range-thumb {
+    height: 26px;
+    width: 26px;
+    border-radius: 999px;
+    background: #fff;
+    border: 3px solid #01c7b8;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  import { formatCurrency, whatsappLink } from '../lib/loan';
+  import { WHATSAPP_NUMBER } from '../lib/constants';
+
+  const range = document.getElementById('cripto-valor') as HTMLInputElement | null;
+  const out = {
+    valor: document.getElementById('cripto-valor-txt'),
+    prestamo: document.getElementById('cripto-prestamo'),
+    ltv: document.getElementById('cripto-ltv'),
+    alerta: document.getElementById('cripto-alerta'),
+    cta: document.getElementById('cripto-cta') as HTMLAnchorElement | null,
+  };
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-asset]')];
+  let current = buttons[0];
+
+  const update = () => {
+    if (!range || !current) return;
+    const v = Number(range.value);
+    const ltv = Number(current.dataset.ltv);
+    const loan = v * ltv;
+    const pct = ((v - Number(range.min)) / (Number(range.max) - Number(range.min))) * 100;
+    range.style.background = `linear-gradient(to right, #01c7b8 ${pct}%, #c9cfd1 ${pct}%)`;
+    if (out.valor) out.valor.textContent = formatCurrency(v);
+    if (out.prestamo) out.prestamo.textContent = formatCurrency(loan);
+    if (out.ltv) out.ltv.textContent = String(Math.round(ltv * 100));
+    if (out.alerta) out.alerta.textContent = formatCurrency(loan * 1.5);
+    if (out.cta)
+      out.cta.href = whatsappLink(
+        WHATSAPP_NUMBER,
+        `Hola, me interesa Cripto Convalor. Tengo ${current.dataset.name} por ${formatCurrency(v)} y quisiera un préstamo de hasta ${formatCurrency(loan)}.`,
+      );
+  };
+
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      buttons.forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      current = b;
+      update();
+    }),
+  );
+  range?.addEventListener('input', update);
+  update();
+</script>

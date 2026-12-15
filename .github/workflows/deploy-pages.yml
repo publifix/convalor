@@ -11,6 +11,10 @@ on:
       - 'web/**'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
+  # Reconstrucción diaria (06:00 hora de Querétaro) para que los artículos del blog con
+  # fecha futura aparezcan solos el día que les toca.
+  schedule:
+    - cron: '0 12 * * *'
 
 permissions:
   contents: read
@@ -44,6 +48,14 @@ jobs:
       - name: Type-check and build
         working-directory: web
         run: npm run build
+        env:
+          # Dominio propio: definir las variables del repositorio SITE_URL (p. ej. https://convalor.mx)
+          # y BASE_PATH (/) en Settings → Secrets and variables → Actions → Variables.
+          # Sin ellas se publica en https://publifix.github.io/convalor/.
+          SITE_URL: ${{ vars.SITE_URL }}
+          BASE_PATH: ${{ vars.BASE_PATH }}
+          # Código de verificación de Google Search Console (meta google-site-verification).
+          PUBLIC_GSC_VERIFICATION: ${{ vars.GSC_VERIFICATION }}
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v3

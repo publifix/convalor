@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/sections/PageHero.astro';
+import Section from '../../../components/ui/Section.astro';
+import PostCard from '../../../components/blog/PostCard.astro';
+import PillarNav from '../../../components/blog/PillarNav.astro';
+import Button from '../../../components/ui/Button.astro';
+import { getPosts, PILLAR_META, type PillarKey } from '../../../lib/blog';
+import { withBase } from '../../../lib/url';
+
+export function getStaticPaths() {
+  return (Object.keys(PILLAR_META) as PillarKey[]).map((pillar) => ({ params: { pillar } }));
+}
+
+const pillar = Astro.params.pillar as PillarKey;
+const meta = PILLAR_META[pillar];
+const posts = (await getPosts()).filter((p) => p.data.pillar === pillar);
+---
+
+<BaseLayout title={`${meta.label} · Blog de Convalor`} description={`${meta.desc} Artículos del blog de Convalor.`}>
+  <PageHero kicker="Aprende · Blog" title={meta.label} crumbs={[{ label: 'Blog', href: withBase('blog') }, { label: meta.label }]} visual={`pilar-${pillar}`}>
+    {meta.desc}
+  </PageHero>
+  <Section tone="light" spacing="sm">
+    <PillarNav active={pillar} />
+    {
+      posts.length ? (
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {posts.map((p, i) => <PostCard post={p} index={i % 3} as="h2" />)}
+        </div>
+      ) : (
+        <div class="mt-10 rounded-panel bg-surface-muted p-10 text-center sm:p-16">
+          <p class="font-heading text-h3 font-bold">Muy pronto</p>
+          <p class="mx-auto mt-3 max-w-md text-fg-muted">Estamos preparando los primeros artículos de este pilar. Mientras, revisa lo más reciente.</p>
+          <div class="mt-8"><Button href={withBase('blog')} variant="ghost" icon="arrow-right">Ver todos los artículos</Button></div>
+        </div>
+      )
+    }
+  </Section>
+</BaseLayout>

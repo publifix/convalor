@@ -1,0 +1,59 @@
+---
+/**
+ * Índice de secciones del artículo (h2 y h3). Resalta la sección visible.
+ */
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+  extra?: { slug: string; text: string }[];
+}
+const { headings, extra = [] } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<nav aria-label="Índice del artículo" class="toc">
+  <p class="text-xs font-semibold tracking-[0.16em] text-fg-subtle uppercase">En este artículo</p>
+  <ol class="mt-4 space-y-1 border-l border-line-subtle">
+    {
+      items.map((h) => (
+        <li>
+          <a
+            href={`#${h.slug}`}
+            data-toc-link={h.slug}
+            class:list={[
+              '-ml-px block border-l-2 border-transparent py-1.5 text-sm text-fg-muted transition hover:text-fg data-[active]:border-accent data-[active]:font-semibold data-[active]:text-fg',
+              h.depth === 3 ? 'pl-7' : 'pl-4',
+            ]}
+          >
+            {h.text}
+          </a>
+        </li>
+      ))
+    }
+    {
+      extra.map((e) => (
+        <li>
+          <a href={`#${e.slug}`} data-toc-link={e.slug} class="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-sm text-fg-muted transition hover:text-fg data-[active]:border-accent data-[active]:font-semibold data-[active]:text-fg">
+            {e.text}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]');
+  const targets = [...links].map((l) => document.getElementById(l.dataset.tocLink!)).filter(Boolean) as HTMLElement[];
+  const setActive = (id: string) =>
+    links.forEach((l) => (l.dataset.tocLink === id ? l.setAttribute('data-active', '') : l.removeAttribute('data-active')));
+  const io = new IntersectionObserver(
+    (entries) => {
+      const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]) setActive(visible[0].target.id);
+    },
+    { rootMargin: '-90px 0px -65% 0px' },
+  );
+  targets.forEach((t) => io.observe(t));
+</script>

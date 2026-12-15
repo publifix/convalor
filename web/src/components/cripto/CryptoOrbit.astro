@@ -1,0 +1,83 @@
+---
+/**
+ * Ilustración de marca para Cripto Convalor: bóveda con la V-check al centro
+ * y monedas en órbita. SVG + CSS, sin imágenes externas.
+ */
+---
+
+<div class="orbit-wrap relative mx-auto aspect-square w-full max-w-[30rem]" aria-hidden="true">
+  <div class="absolute inset-[18%] rounded-full bg-accent/25 blur-3xl"></div>
+  <svg viewBox="0 0 400 400" class="relative h-full w-full">
+    <defs>
+      <linearGradient id="vault" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0F2A3D" />
+        <stop offset="1" stop-color="#0A0A0A" />
+      </linearGradient>
+      <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#01C7B8" stop-opacity=".9" />
+        <stop offset="1" stop-color="#01C7B8" stop-opacity=".05" />
+      </linearGradient>
+    </defs>
+    <circle cx="200" cy="200" r="182" fill="none" stroke="url(#ring)" stroke-width="1.2" stroke-dasharray="2 8" />
+    <circle cx="200" cy="200" r="134" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1" />
+    <!-- Bóveda -->
+    <g>
+      <rect x="128" y="128" width="144" height="144" rx="36" fill="url(#vault)" stroke="rgba(1,199,184,.55)" stroke-width="1.5" />
+      <circle cx="200" cy="200" r="46" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10" />
+      <g class="dial" style="transform-origin:200px 200px">
+        <circle cx="200" cy="200" r="46" fill="none" stroke="#01C7B8" stroke-width="10" stroke-dasharray="40 250" stroke-linecap="round" />
+      </g>
+      <path transform="translate(176 172) scale(0.2)" fill="#01C7B8" d="M218.3 2L175.4 2L77.85 220.25L42.17 130L2 130L55.68 265.76L100.42 265.76Z" />
+    </g>
+  </svg>
+
+  <!-- Monedas en órbita -->
+  <div class="orbit absolute inset-0">
+    <span class="coin" style="--a:0deg"><span>₿</span></span>
+    <span class="coin" style="--a:120deg"><span>Ξ</span></span>
+    <span class="coin" style="--a:240deg"><span>$</span></span>
+  </div>
+</div>
+
+<style>
+  .orbit {
+    animation: spin 28s linear infinite;
+  }
+  .coin {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 17%;
+    aspect-ratio: 1;
+    margin: -8.5% 0 0 -8.5%;
+    transform: rotate(var(--a)) translateY(-210%) rotate(calc(-1 * var(--a)));
+  }
+  .coin > span {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: #fff;
+    color: #0a0a0a;
+    font: 700 clamp(1rem, 3.6vw, 1.75rem) / 1 var(--font-heading);
+    box-shadow: 0 0 0 6px rgb(1 199 184 / 0.18), 0 18px 40px -12px rgb(1 199 184 / 0.6);
+    animation: spin 28s linear infinite reverse;
+  }
+  .dial {
+    animation: spin 9s var(--ease-in-out-soft) infinite;
+  }
+  @keyframes spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orbit,
+    .coin > span,
+    .dial {
+      animation: none;
+    }
+  }
+</style>

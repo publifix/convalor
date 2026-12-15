@@ -29,6 +29,7 @@
   --color-mist-100: #f2f3f3;
   --color-mist-300: #c9cfd1;
   --color-mist-500: #8b9598;
+  --color-mist-600: #646d70; /* texto secundario pequeño: AA sobre blanco, niebla y aqua 100 */
   --color-mist-700: #3d4547;
 
   --color-alert: #f5a623;
@@ -44,7 +45,7 @@
 
   --color-fg: var(--color-ink); /* texto principal */
   --color-fg-muted: var(--color-mist-700); /* subtítulos, cuerpo secundario */
-  --color-fg-subtle: var(--color-mist-500); /* metadatos, notas */
+  --color-fg-subtle: var(--color-mist-600); /* metadatos, notas */
   --color-fg-inverse: #ffffff;
 
   --color-accent: var(--color-aqua-500); /* CTA, cifras, "aprobado" */
@@ -248,10 +249,86 @@
     opacity: 1;
     transform: none;
   }
+  /* En el primer pantallazo (hero) solo se desliza: visible desde el primer pintado (LCP). */
+  .js [data-reveal='hero'] {
+    opacity: 1;
+    transform: translateY(12px);
+  }
   @media (prefers-reduced-motion: reduce) {
     .js [data-reveal] {
       opacity: 1;
       transform: none;
     }
+  }
+}
+
+/* ---------- Artículos del blog (contenido Markdown) ---------- */
+@layer components {
+  .prose-convalor {
+    @apply text-[1.0625rem] leading-[1.8] text-fg-muted;
+  }
+  .prose-convalor > * + * {
+    margin-top: 1.25em;
+  }
+  .prose-convalor > p:first-child {
+    @apply text-lead text-fg;
+  }
+  .prose-convalor h2 {
+    @apply mt-14 scroll-mt-28 font-heading text-[1.75rem] leading-tight font-bold tracking-[-0.02em] text-fg sm:text-[2rem];
+  }
+  .prose-convalor h3 {
+    @apply mt-10 scroll-mt-28 font-heading text-xl font-semibold text-fg;
+  }
+  .prose-convalor h2 + *,
+  .prose-convalor h3 + * {
+    margin-top: 0.75em;
+  }
+  .prose-convalor strong {
+    @apply font-semibold text-fg;
+  }
+  .prose-convalor a {
+    @apply font-medium text-accent-text underline decoration-accent decoration-2 underline-offset-4 transition hover:bg-accent-soft;
+  }
+  .prose-convalor ul,
+  .prose-convalor ol {
+    @apply space-y-2 pl-6;
+  }
+  .prose-convalor ul {
+    list-style: none;
+  }
+  .prose-convalor ul > li {
+    @apply relative;
+  }
+  .prose-convalor ul > li::before {
+    content: '';
+    @apply absolute top-[0.8em] -left-5 h-1.5 w-1.5 rounded-full bg-accent;
+  }
+  .prose-convalor ol {
+    @apply list-decimal marker:font-heading marker:font-bold marker:text-aqua-700;
+  }
+  .prose-convalor blockquote {
+    @apply rounded-r-2xl border-l-4 border-accent bg-accent-soft/60 px-6 py-5 font-heading text-lg leading-snug font-medium text-fg;
+  }
+  .prose-convalor blockquote p {
+    margin: 0;
+  }
+  .prose-convalor table {
+    @apply block w-full overflow-x-auto rounded-2xl text-sm ring-1 ring-line-subtle sm:table;
+    border-collapse: collapse;
+  }
+  .prose-convalor th {
+    @apply bg-surface-inverse px-4 py-3 text-left font-semibold text-white;
+  }
+  .prose-convalor td {
+    @apply border-t border-line-subtle px-4 py-3 align-top text-fg;
+  }
+  .prose-convalor tr:nth-child(even) td {
+    @apply bg-surface-muted;
+  }
+  .prose-convalor img {
+    @apply rounded-card;
+  }
+  .prose-convalor hr {
+    @apply my-12 border-line-subtle;
   }
 }

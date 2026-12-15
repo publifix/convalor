@@ -1,0 +1,35 @@
+---
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  url: string;
+  title: string;
+}
+const { url, title } = Astro.props;
+const wa = `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`;
+const fb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+const btn = 'flex h-10 w-10 items-center justify-center rounded-full bg-surface-muted text-fg transition hover:bg-accent hover:text-ink';
+---
+
+<div class="flex items-center gap-2">
+  <span class="mr-1 text-xs font-semibold tracking-[0.16em] text-fg-subtle uppercase">Compartir</span>
+  <a href={wa} target="_blank" rel="noopener" aria-label="Compartir por WhatsApp" class={btn}><Icon name="whatsapp" class="h-4 w-4" /></a>
+  <a href={fb} target="_blank" rel="noopener" aria-label="Compartir en Facebook" class={btn}><Icon name="facebook" class="h-4 w-4" /></a>
+  <button type="button" class={btn} aria-label="Copiar enlace" data-copy={url}>
+    <Icon name="link" class="h-4 w-4" />
+  </button>
+  <span class="hidden text-xs font-medium text-accent-text" data-copied role="status">¡Copiado!</span>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy!);
+        const msg = b.parentElement?.querySelector('[data-copied]');
+        msg?.classList.remove('hidden');
+        setTimeout(() => msg?.classList.add('hidden'), 1800);
+      } catch {}
+    }),
+  );
+</script>

@@ -2,12 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/sections/PageHero.astro';
 import Section from '../components/ui/Section.astro';
-import Field from '../components/ui/Field.astro';
-import Button from '../components/ui/Button.astro';
+import ContactForm from '../components/ContactForm.astro';
 import Icon from '../components/ui/Icon.astro';
 import { CONTACT, SOCIAL_LINKS, SOCIAL_HANDLE, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from '../lib/constants';
 import { whatsappLink } from '../lib/loan';
-import { withBase } from '../lib/url';
 
 const wa = whatsappLink(WHATSAPP_NUMBER, 'Hola, quiero información sobre un préstamo con Convalor.');
 ---
@@ -23,29 +21,7 @@ const wa = whatsappLink(WHATSAPP_NUMBER, 'Hola, quiero información sobre un pr�
 
   <Section tone="light">
     <div class="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-      <!-- Pre-solicitud: arma un mensaje de WhatsApp con los datos (sin servidor). -->
-      <form id="pre-solicitud" class="grid gap-5 rounded-panel bg-surface-muted p-6 sm:p-10" novalidate data-reveal>
-        <div>
-          <h2 class="font-heading text-h3 font-bold">Pre-solicitud</h2>
-          <p class="mt-2 text-sm text-fg-muted">Toma menos de un minuto. Al enviar se abre WhatsApp con tu mensaje listo.</p>
-        </div>
-        <div class="grid gap-5 sm:grid-cols-2">
-          <Field id="nombre" label="Nombre" placeholder="Tu nombre" required autocomplete="name" />
-          <Field id="telefono" label="Tu WhatsApp" type="tel" placeholder="442 000 0000" autocomplete="tel" />
-        </div>
-        <div class="grid gap-5 sm:grid-cols-2">
-          <Field id="motivo" label="¿Para qué lo necesitas?" type="select" placeholder="Elige una opción" options={['Mi negocio', 'Una necesidad puntual', 'Otra']} required />
-          <Field id="monto" label="Monto aproximado" placeholder="$500,000" hint="Puede ser un estimado." />
-        </div>
-        <Field id="mensaje" label="Cuéntanos algo más (opcional)" type="textarea" placeholder="Ej. tipo de inmueble, plazo que te interesa…" />
-        <p id="form-error" class="hidden text-sm font-medium text-error" role="alert">Escribe tu nombre y elige para qué lo necesitas.</p>
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p class="text-xs text-fg-subtle">
-            Al enviar aceptas nuestro <a href={withBase('aviso-de-privacidad')} class="link">aviso de privacidad</a>.
-          </p>
-          <Button type="submit" size="lg" icon="whatsapp" iconPosition="start">Enviar por WhatsApp</Button>
-        </div>
-      </form>
+      <div data-reveal><ContactForm id="contacto" context="Página de contacto" /></div>
 
       <!-- Canales -->
       <div class="flex flex-col gap-5">
@@ -81,40 +57,3 @@ const wa = whatsappLink(WHATSAPP_NUMBER, 'Hola, quiero información sobre un pr�
     </div>
   </Section>
 </BaseLayout>
-
-<script>
-  import { WHATSAPP_NUMBER } from '../lib/constants';
-  import { whatsappLink } from '../lib/loan';
-
-  const form = document.getElementById('pre-solicitud') as HTMLFormElement | null;
-  const error = document.getElementById('form-error');
-
-  form?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const get = (k: string) => String(data.get(k) ?? '').trim();
-    const nombre = get('nombre');
-    const motivo = get('motivo');
-
-    const nombreInput = form.querySelector<HTMLInputElement>('#nombre');
-    const motivoInput = form.querySelector<HTMLSelectElement>('#motivo');
-    nombreInput?.setAttribute('aria-invalid', String(!nombre));
-    motivoInput?.setAttribute('aria-invalid', String(!motivo));
-    if (!nombre || !motivo) {
-      error?.classList.remove('hidden');
-      (!nombre ? nombreInput : motivoInput)?.focus();
-      return;
-    }
-    error?.classList.add('hidden');
-
-    const lines = [
-      `Hola, soy ${nombre}. Quiero información sobre un préstamo con garantía inmobiliaria.`,
-      `Lo necesito para: ${motivo}.`,
-      get('monto') && `Monto aproximado: ${get('monto')}.`,
-      get('telefono') && `Mi WhatsApp: ${get('telefono')}.`,
-      get('mensaje') && get('mensaje'),
-    ].filter(Boolean);
-
-    window.open(whatsappLink(WHATSAPP_NUMBER, lines.join('\n')), '_blank', 'noopener');
-  });
-</script>

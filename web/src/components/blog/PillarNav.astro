@@ -1,0 +1,27 @@
+---
+import { PILLAR_META, type PillarKey } from '../../lib/blog';
+import { withBase } from '../../lib/url';
+
+interface Props {
+  active?: PillarKey;
+}
+const { active } = Astro.props;
+const base = 'inline-flex shrink-0 items-center rounded-control px-4 py-2 text-sm font-semibold whitespace-nowrap transition';
+const on = 'bg-ink text-white';
+const off = 'bg-surface-muted text-fg-muted hover:bg-accent-soft hover:text-accent-text';
+---
+
+<nav aria-label="Pilares del blog" class="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+  <ul class="flex gap-2">
+    <li><a href={withBase('blog')} class:list={[base, !active ? on : off]} aria-current={!active ? 'page' : undefined}>Todos</a></li>
+    {
+      (Object.keys(PILLAR_META) as PillarKey[]).map((k) => (
+        <li>
+          <a href={withBase(`blog/pilar/${k}`)} class:list={[base, active === k ? on : off]} aria-current={active === k ? 'page' : undefined}>
+            {PILLAR_META[k].label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
