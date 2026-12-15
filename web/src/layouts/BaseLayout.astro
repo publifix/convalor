@@ -91,9 +91,18 @@ const organization = {
     <script type="application/ld+json" set:html={JSON.stringify(organization)} />
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
 
+    <!-- Kit de íconos: se regenera con `node scripts/build-icons.mjs` -->
+    <link rel="icon" href={withBase('favicon.ico')} sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
     <link rel="icon" type="image/png" sizes="32x32" href={withBase('favicon-32.png')} />
-    <link rel="icon" type="image/png" sizes="192x192" href={withBase('icon-192.png')} />
-    <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
+    <link rel="icon" type="image/png" sizes="16x16" href={withBase('favicon-16.png')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={withBase('apple-touch-icon.png')} />
+    <link rel="mask-icon" href={withBase('safari-pinned-tab.svg')} color="#01C7B8" />
+    <link rel="manifest" href={withBase('site.webmanifest')} />
+    <meta name="apple-mobile-web-app-title" content="Convalor" />
+    <meta name="application-name" content="Convalor" />
+    <meta name="msapplication-TileColor" content="#0A0A0A" />
+    <meta name="msapplication-config" content={withBase('browserconfig.xml')} />
 
     <script is:inline>
       document.documentElement.classList.add('js');
