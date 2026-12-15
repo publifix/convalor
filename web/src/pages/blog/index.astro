@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import PostCard from '../../components/blog/PostCard.astro';
+import PillarNav from '../../components/blog/PillarNav.astro';
+import Reel from '../../components/blog/Reel.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { getPosts } from '../../lib/blog';
+
+const posts = await getPosts();
+const featured = posts.find((p) => p.data.featured) ?? posts[0];
+const rest = posts.filter((p) => p.id !== featured?.id);
+---
+
+<BaseLayout
+  title="Aprende · Blog de Convalor — Finanzas y garantía inmobiliaria"
+  description="Guías claras sobre préstamos con garantía inmobiliaria, finanzas personales y para tu negocio. Nuevo artículo cada semana."
+>
+  <PageHero kicker="Aprende · Blog" title="Finanzas claras, sin letras chiquitas" crumbs={[{ label: 'Blog' }]}>
+    Guías prácticas sobre préstamos con garantía, finanzas para tu negocio y tu patrimonio. Un
+    artículo nuevo cada semana.
+  </PageHero>
+
+  <Section tone="light" spacing="sm">
+    <PillarNav />
+    {
+      featured && (
+        <div class="mt-10">
+          <PostCard post={featured} size="lg" />
+        </div>
+      )
+    }
+    {
+      rest.length > 0 && (
+        <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {rest.map((p, i) => <PostCard post={p} index={i % 3} />)}
+        </div>
+      )
+    }
+  </Section>
+
+  <Section tone="muted">
+    <SectionHeader number="01" kicker="En video" title="Aprende en 30 segundos">
+      Los reels de Convalor, también en Instagram y Facebook.
+    </SectionHeader>
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:mx-auto lg:max-w-3xl">
+      <Reel name="3-mitos" title="3 mitos sobre pedir un préstamo con tu casa" />
+      <Reel name="3-pasos" title="De solicitud a liquidez, en 3 pasos" />
+    </div>
+  </Section>
+
+  <Section tone="light">
+    <div class="mx-auto max-w-3xl">
+      <ContactForm id="blog" title="¿Tienes una duda sobre tu caso?" intro="Escríbenos y un asesor te responde por WhatsApp, sin presión." context="Blog Aprende" />
+    </div>
+  </Section>
+</BaseLayout>

@@ -255,3 +255,74 @@
     }
   }
 }
+
+/* ---------- Artículos del blog (contenido Markdown) ---------- */
+@layer components {
+  .prose-convalor {
+    @apply text-[1.0625rem] leading-[1.8] text-fg-muted;
+  }
+  .prose-convalor > * + * {
+    margin-top: 1.25em;
+  }
+  .prose-convalor > p:first-child {
+    @apply text-lead text-fg;
+  }
+  .prose-convalor h2 {
+    @apply mt-14 scroll-mt-28 font-heading text-[1.75rem] leading-tight font-bold tracking-[-0.02em] text-fg sm:text-[2rem];
+  }
+  .prose-convalor h3 {
+    @apply mt-10 scroll-mt-28 font-heading text-xl font-semibold text-fg;
+  }
+  .prose-convalor h2 + *,
+  .prose-convalor h3 + * {
+    margin-top: 0.75em;
+  }
+  .prose-convalor strong {
+    @apply font-semibold text-fg;
+  }
+  .prose-convalor a {
+    @apply font-medium text-accent-text underline decoration-accent decoration-2 underline-offset-4 transition hover:bg-accent-soft;
+  }
+  .prose-convalor ul,
+  .prose-convalor ol {
+    @apply space-y-2 pl-6;
+  }
+  .prose-convalor ul {
+    list-style: none;
+  }
+  .prose-convalor ul > li {
+    @apply relative;
+  }
+  .prose-convalor ul > li::before {
+    content: '';
+    @apply absolute top-[0.8em] -left-5 h-1.5 w-1.5 rounded-full bg-accent;
+  }
+  .prose-convalor ol {
+    @apply list-decimal marker:font-heading marker:font-bold marker:text-aqua-700;
+  }
+  .prose-convalor blockquote {
+    @apply rounded-r-2xl border-l-4 border-accent bg-accent-soft/60 px-6 py-5 font-heading text-lg leading-snug font-medium text-fg;
+  }
+  .prose-convalor blockquote p {
+    margin: 0;
+  }
+  .prose-convalor table {
+    @apply block w-full overflow-x-auto rounded-2xl text-sm ring-1 ring-line-subtle sm:table;
+    border-collapse: collapse;
+  }
+  .prose-convalor th {
+    @apply bg-surface-inverse px-4 py-3 text-left font-semibold text-white;
+  }
+  .prose-convalor td {
+    @apply border-t border-line-subtle px-4 py-3 align-top text-fg;
+  }
+  .prose-convalor tr:nth-child(even) td {
+    @apply bg-surface-muted;
+  }
+  .prose-convalor img {
+    @apply rounded-card;
+  }
+  .prose-convalor hr {
+    @apply my-12 border-line-subtle;
+  }
+}

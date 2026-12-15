@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /convalor/estilo
+
+Sitemap: https://publifix.github.io/convalor/sitemap-index.xml

@@ -24,7 +24,8 @@ export interface NavItem {
   label: string;
   href: string;
   desc?: string;
-  icon?: 'briefcase' | 'heart';
+  icon?: 'briefcase' | 'heart' | 'coin';
+  badge?: string;
   children?: NavItem[];
 }
 
@@ -47,16 +48,26 @@ export const NAV: NavItem[] = [
         desc: 'Liquidez para salud, deudas u oportunidades.',
         icon: 'heart',
       },
+      {
+        label: 'Cripto Convalor',
+        href: withBase('cripto'),
+        desc: 'Pesos con tus criptomonedas como garantía, sin venderlas.',
+        icon: 'coin',
+        badge: 'Nuevo',
+      },
     ],
   },
   { label: 'Simulador', href: withBase('simulador') },
+  { label: 'Blog', href: withBase('blog') },
   { label: 'Nosotros', href: withBase('nosotros') },
-  { label: 'Preguntas', href: withBase('preguntas-frecuentes') },
   { label: 'Contacto', href: withBase('contacto') },
 ];
 
 /** Lista plana (footer, mapa del sitio). */
-export const NAV_FLAT: NavItem[] = NAV.flatMap((item) => item.children ?? [item]);
+export const NAV_FLAT: NavItem[] = [
+  ...NAV.flatMap((item) => item.children ?? [item]),
+  { label: 'Preguntas frecuentes', href: withBase('preguntas-frecuentes') },
+];
 
 /** Perfiles oficiales confirmados por Convalor (dic 2026). */
 export const SOCIAL_LINKS = [

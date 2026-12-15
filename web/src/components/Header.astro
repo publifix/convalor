@@ -11,7 +11,10 @@ const ctaHref = whatsappLink(
 );
 
 const path = Astro.url.pathname.replace(/\/$/, '');
-const isActive = (href: string) => path === href.replace(/\/$/, '');
+const isActive = (href: string) => {
+  const h = href.replace(/\/$/, '');
+  return path === h || (h.endsWith('/blog') && path.startsWith(`${h}/`));
+};
 const isSectionActive = (item: (typeof NAV)[number]) =>
   item.children ? item.children.some((c) => isActive(c.href)) : isActive(item.href);
 ---
@@ -62,7 +65,10 @@ const isSectionActive = (item: (typeof NAV)[number]) =>
                         <Icon name={child.icon ?? 'arrow-right'} />
                       </span>
                       <span>
-                        <span class="block text-sm font-semibold text-fg">{child.label}</span>
+                        <span class="flex items-center gap-2 text-sm font-semibold text-fg">
+                          {child.label}
+                          {child.badge && <span class="rounded-control bg-accent px-2 py-0.5 text-[0.625rem] font-bold tracking-wide text-ink uppercase">{child.badge}</span>}
+                        </span>
                         <span class="mt-0.5 block text-sm text-fg-muted">{child.desc}</span>
                       </span>
                     </a>
@@ -124,6 +130,7 @@ const isSectionActive = (item: (typeof NAV)[number]) =>
                     <Icon name={child.icon ?? 'arrow-right'} class="h-4 w-4" />
                   </span>
                   {child.label}
+                  {child.badge && <span class="rounded-control bg-accent px-2 py-0.5 text-[0.625rem] font-bold tracking-wide text-ink uppercase">{child.badge}</span>}
                 </a>
               ))}
             </div>
