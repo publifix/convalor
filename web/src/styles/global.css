@@ -1,12 +1,23 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/space-grotesk/wght.css';
 
 /**
- * Tokens tomados literalmente de "Manual de Marca Convalor" (v1.0 · 2026),
- * §03 Sistema cromático y §04 Tipografía.
+ * Sistema de diseño Convalor — tokens.
+ *
+ * Capa 1 · Primitivos: tomados literalmente de "Manual de Marca Convalor" (v1.0 · 2026),
+ *   §03 Sistema cromático y §04 Tipografía. No se usan directo en componentes nuevos.
+ * Capa 2 · Semánticos: lo que usan los componentes (surface, fg, accent, line...).
+ *   Cambiar la marca = tocar solo esta capa.
+ *
+ * Regla 60/30/10 del manual: 60% blanco/gris 100 · 30% negro/navy · 10% aqua.
+ * El aqua es acento (CTA, cifras, "aprobado"), nunca fondo extenso.
  */
 @theme {
+  /* ---------- Capa 1 · Primitivos ---------- */
   --color-ink: #0a0a0a; /* Negro Convalor */
-  --color-navy: #0a1f2e; /* Navy Convalor — secundario institucional */
+  --color-navy: #0a1f2e; /* Navy Convalor */
+  --color-navy-800: #0f2a3d; /* Navy elevado (tarjetas sobre navy) — derivado */
 
   --color-aqua-100: #e0faf7;
   --color-aqua-300: #7fe6da;
@@ -14,6 +25,7 @@
   --color-aqua-700: #018f84;
   --color-aqua-900: #015b54;
 
+  --color-mist-50: #fbfbf8; /* Blanco cálido de plantillas de redes */
   --color-mist-100: #f2f3f3;
   --color-mist-300: #c9cfd1;
   --color-mist-500: #8b9598;
@@ -22,22 +34,138 @@
   --color-alert: #f5a623;
   --color-danger: #e5484d;
 
-  --font-heading: 'Space Grotesk', sans-serif;
-  --font-sans: Inter, sans-serif;
+  /* ---------- Capa 2 · Semánticos ---------- */
+  --color-surface: #ffffff; /* fondo dominante */
+  --color-surface-muted: var(--color-mist-100); /* fondos alternos, tarjetas */
+  --color-surface-warm: var(--color-mist-50);
+  --color-surface-inverse: var(--color-navy); /* bloques institucionales */
+  --color-surface-inverse-raised: var(--color-navy-800);
+  --color-surface-ink: var(--color-ink);
 
-  --max-width-content: 1200px;
+  --color-fg: var(--color-ink); /* texto principal */
+  --color-fg-muted: var(--color-mist-700); /* subtítulos, cuerpo secundario */
+  --color-fg-subtle: var(--color-mist-500); /* metadatos, notas */
+  --color-fg-inverse: #ffffff;
 
-  --shadow-aqua: 0 0 0 1px rgba(1, 199, 184, 0.35), 0 12px 32px -12px rgba(1, 199, 184, 0.45);
+  --color-accent: var(--color-aqua-500); /* CTA, cifras, "aprobado" */
+  --color-accent-hover: var(--color-aqua-300);
+  --color-accent-press: var(--color-aqua-900);
+  --color-accent-soft: var(--color-aqua-100); /* badges, fondos suaves */
+  --color-accent-text: var(--color-aqua-900); /* texto aqua legible sobre claro (AA) */
+  --color-accent-text-inverse: var(--color-aqua-300); /* texto aqua sobre navy */
+
+  --color-line: var(--color-mist-300);
+  --color-line-subtle: rgb(10 10 10 / 0.08);
+  --color-line-inverse: rgb(255 255 255 / 0.14);
+
+  --color-success: var(--color-aqua-500);
+  --color-warning: var(--color-alert);
+  --color-error: var(--color-danger);
+
+  /* ---------- Tipografía ---------- */
+  --font-heading: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
+
+  /* Escala fluida: crece suave entre 375 px y 1440 px de ancho. */
+  --text-display: clamp(2.75rem, 1.6rem + 4.9vw, 5.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-h1: clamp(2.25rem, 1.55rem + 3vw, 4rem);
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: clamp(1.875rem, 1.45rem + 1.8vw, 3rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.015em;
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.35vw, 1.3125rem);
+  --text-lead--line-height: 1.6;
+  --text-stat: clamp(3rem, 2rem + 4vw, 5.5rem);
+  --text-stat--line-height: 1;
+  --text-stat--letter-spacing: -0.04em;
+  --text-legal: 0.75rem;
+  --text-legal--line-height: 1.55;
+
+  /* ---------- Layout, radios, sombras ---------- */
+  --container-content: 1200px;
+  --container-wide: 1360px;
+  --container-prose: 44rem;
+
+  --radius-control: 999px; /* botones, chips */
+  --radius-field: 14px;
+  --radius-card: 24px;
+  --radius-panel: 32px;
+
+  --shadow-aqua: 0 0 0 1px rgb(1 199 184 / 0.35), 0 12px 32px -12px rgb(1 199 184 / 0.45);
+  --shadow-card: 0 1px 2px rgb(10 31 46 / 0.04), 0 12px 32px -16px rgb(10 31 46 / 0.18);
+  --shadow-float: 0 30px 70px -40px rgb(10 31 46 / 0.45);
+
+  /* ---------- Motion ---------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 600ms;
+
+  --animate-draw-check: draw-check 900ms var(--ease-out-expo) both;
+  @keyframes draw-check {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
 }
 
 @layer base {
   :root {
     color-scheme: light;
+    --header-h: 72px;
   }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 16px);
     -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-surface font-sans text-fg antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  /* Manual de Marca §04: "Sans-serif exclusivamente. Sin serifas, ni en legales." */
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-aqua-300);
+    color: var(--color-ink);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -53,57 +181,77 @@
       scroll-behavior: auto !important;
     }
   }
-
-  body {
-    @apply bg-white text-ink font-sans antialiased;
-  }
-
-  /* Manual de Marca §04: "Sans-serif exclusivamente. Sin serifas, ni en legales." */
-  body,
-  input,
-  button,
-  textarea,
-  select,
-  small,
-  a {
-    font-family: Inter, sans-serif;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  .font-heading {
-    font-family: 'Space Grotesk', sans-serif;
-  }
-
-  :focus-visible {
-    outline: 2px solid #01c7b8;
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
 }
 
 @layer components {
+  /* Kicker editorial: "01 · Cómo funciona" */
   .kicker {
-    @apply font-sans text-xs font-semibold uppercase tracking-[0.18em] text-aqua-900 flex items-center;
+    @apply flex items-center gap-3 font-sans text-xs font-semibold tracking-[0.18em] text-accent-text uppercase;
+  }
+  .kicker-num {
+    @apply font-heading text-sm tracking-normal tabular-nums;
+  }
+  .on-dark .kicker,
+  .kicker.on-dark {
+    @apply text-accent-text-inverse;
   }
 
+  .container-content {
+    @apply mx-auto w-full max-w-content px-5 sm:px-8;
+  }
+  .container-wide {
+    @apply mx-auto w-full max-w-wide px-5 sm:px-8;
+  }
+
+  /* Botones — también disponibles como componente <Button>. */
+  .btn,
   .btn-primary,
   .btn-secondary,
-  .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition duration-200 ease-out focus-visible:outline-offset-4;
+  .btn-ghost,
+  .btn-dark {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-control px-7 py-3 text-sm font-semibold whitespace-nowrap transition duration-200 ease-out focus-visible:outline-offset-4 disabled:pointer-events-none disabled:opacity-50;
   }
-
+  .btn-sm {
+    @apply min-h-10 px-5 py-2;
+  }
+  .btn-lg {
+    @apply min-h-14 px-8 text-base;
+  }
   .btn-primary {
-    @apply bg-aqua-500 text-ink shadow-aqua hover:bg-aqua-300 active:bg-aqua-900 active:text-white;
+    @apply bg-accent text-ink shadow-aqua hover:bg-accent-hover active:bg-accent-press active:text-white;
   }
-
   .btn-secondary {
-    @apply border border-white/25 bg-white/5 text-white backdrop-blur-sm hover:border-aqua-500/60 hover:bg-white/10;
+    @apply border border-white/25 bg-white/5 text-white backdrop-blur-sm hover:border-accent/60 hover:bg-white/10;
+  }
+  .btn-ghost {
+    @apply border border-ink/15 text-fg hover:border-aqua-700 hover:text-accent-text;
+  }
+  .btn-dark {
+    @apply bg-ink text-white hover:bg-navy;
   }
 
-  .btn-ghost {
-    @apply border border-ink/15 text-ink hover:border-aqua-700 hover:text-aqua-900;
+  /* Enlace con subrayado animado */
+  .link {
+    @apply font-medium text-accent-text underline decoration-accent/40 decoration-2 underline-offset-4 transition hover:decoration-accent;
+  }
+
+  /* Aparición al hacer scroll (ver BaseLayout). Sin JS, todo se ve. */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity var(--duration-slow) var(--ease-out-expo),
+      transform var(--duration-slow) var(--ease-out-expo);
+    transition-delay: calc(var(--reveal-i, 0) * 80ms);
+  }
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] {
+      opacity: 1;
+      transform: none;
+    }
   }
 }

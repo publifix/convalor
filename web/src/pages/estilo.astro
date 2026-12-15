@@ -1,0 +1,257 @@
+---
+/**
+ * Referencia viva del sistema de diseño Convalor. No se indexa en buscadores.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Button from '../components/ui/Button.astro';
+import Chip from '../components/ui/Chip.astro';
+import Logo from '../components/ui/Logo.astro';
+import Icon from '../components/ui/Icon.astro';
+import CheckMark from '../components/ui/CheckMark.astro';
+import FeatureCard from '../components/ui/FeatureCard.astro';
+import Stat from '../components/ui/Stat.astro';
+import Accordion from '../components/ui/Accordion.astro';
+import Testimonial from '../components/ui/Testimonial.astro';
+import Field from '../components/ui/Field.astro';
+import { ICONS, FILLED_ICONS, type IconName } from '../lib/icons';
+
+const primitives = [
+  { group: 'Marca', items: [
+    { name: 'Aqua 500', token: 'aqua-500', hex: '#01C7B8', dark: false },
+    { name: 'Negro', token: 'ink', hex: '#0A0A0A', dark: true },
+    { name: 'Navy', token: 'navy', hex: '#0A1F2E', dark: true },
+  ] },
+  { group: 'Escala aqua', items: [
+    { name: 'Aqua 100', token: 'aqua-100', hex: '#E0FAF7', dark: false },
+    { name: 'Aqua 300', token: 'aqua-300', hex: '#7FE6DA', dark: false },
+    { name: 'Aqua 500', token: 'aqua-500', hex: '#01C7B8', dark: false },
+    { name: 'Aqua 700', token: 'aqua-700', hex: '#018F84', dark: true },
+    { name: 'Aqua 900', token: 'aqua-900', hex: '#015B54', dark: true },
+  ] },
+  { group: 'Neutros', items: [
+    { name: 'Blanco', token: 'white', hex: '#FFFFFF', dark: false },
+    { name: 'Gris 100', token: 'mist-100', hex: '#F2F3F3', dark: false },
+    { name: 'Gris 300', token: 'mist-300', hex: '#C9CFD1', dark: false },
+    { name: 'Gris 500', token: 'mist-500', hex: '#8B9598', dark: true },
+    { name: 'Gris 700', token: 'mist-700', hex: '#3D4547', dark: true },
+  ] },
+  { group: 'Funcionales', items: [
+    { name: 'Éxito', token: 'success', hex: '#01C7B8', dark: false },
+    { name: 'Alerta', token: 'warning', hex: '#F5A623', dark: false },
+    { name: 'Error', token: 'error', hex: '#E5484D', dark: true },
+  ] },
+];
+
+const semantic = [
+  ['surface', 'Fondo dominante (60%)', 'bg-surface ring-1 ring-line'],
+  ['surface-muted', 'Fondos alternos y tarjetas', 'bg-surface-muted'],
+  ['surface-inverse', 'Bloques institucionales (navy)', 'bg-surface-inverse'],
+  ['surface-ink', 'Cierres y CTA final (negro)', 'bg-surface-ink'],
+  ['fg / fg-muted / fg-subtle', 'Texto principal, secundario y notas', 'bg-fg'],
+  ['accent', 'CTA, cifras, "aprobado" (10%)', 'bg-accent'],
+  ['accent-soft', 'Badges y fondos suaves', 'bg-accent-soft'],
+  ['accent-text', 'Texto aqua legible sobre claro', 'bg-accent-text'],
+  ['line / line-subtle', 'Bordes y divisores', 'bg-line'],
+];
+
+const typeScale = [
+  ['text-display', 'Display · Space Grotesk Bold', 'Tu Patrimonio.', 'font-heading text-display font-bold'],
+  ['text-h1', 'H1 · Space Grotesk Bold', 'Liquidez con respaldo', 'font-heading text-h1 font-bold'],
+  ['text-h2', 'H2 · Space Grotesk Bold', 'De solicitud a liquidez, en 3 pasos', 'font-heading text-h2 font-bold'],
+  ['text-h3', 'H3 · Space Grotesk SemiBold', 'Respuesta en 48 horas', 'font-heading text-h3 font-semibold'],
+  ['text-lead', 'Bajada · Inter Regular', 'Convierte el valor de tu propiedad en liquidez real.', 'text-lead text-fg-muted'],
+  ['text-base', 'Cuerpo · Inter Regular', 'Un préstamo con garantía inmobiliaria usa el valor de tu propiedad como respaldo.', 'text-base'],
+  ['text-stat', 'Cifras · Space Grotesk Bold', '$41,364', 'font-heading text-stat font-bold tabular-nums text-aqua-700'],
+  ['text-legal', 'Legales · Inter Regular', 'Esta es una estimación y no representa un compromiso de crédito.', 'text-legal text-fg-subtle'],
+];
+
+const iconNames = [...Object.keys(ICONS), ...Object.keys(FILLED_ICONS)] as IconName[];
+
+const tokens = [
+  ['Radios', 'control 999px · field 14px · card 24px · panel 32px'],
+  ['Sombras', 'shadow-card · shadow-float · shadow-aqua (solo CTA)'],
+  ['Contenedores', 'content 1200px · wide 1360px · prose 44rem'],
+  ['Motion', 'fast 150ms · base 250ms · slow 600ms · ease-out-expo'],
+  ['Espaciado', 'múltiplos de 4 px; secciones 80/112 px (móvil/escritorio)'],
+];
+---
+
+<BaseLayout title="Sistema de diseño — Convalor" description="Tokens y componentes del sitio de Convalor." noindex>
+  <Section tone="navy" spacing="md">
+    <Chip tone="glass">Uso interno</Chip>
+    <h1 class="mt-6 font-heading text-h1 font-bold">Sistema de diseño Convalor</h1>
+    <p class="mt-5 max-w-2xl text-lead text-white/75">
+      Tokens de marca y componentes base del sitio. Todo lo que se construye usa estas piezas; si
+      algo cambia aquí, cambia en todo el sitio.
+    </p>
+  </Section>
+
+  <!-- 01 Color -->
+  <Section tone="light">
+    <SectionHeader number="01" kicker="Color" title="Primitivos del Manual de Marca" align="left">
+      Regla 60/30/10: blanco y gris 100 dominan, negro y navy estructuran, el aqua solo dirige la
+      vista a la acción.
+    </SectionHeader>
+    <div class="mt-12 space-y-10">
+      {primitives.map((g) => (
+        <div>
+          <p class="text-xs font-semibold tracking-[0.16em] text-fg-subtle uppercase">{g.group}</p>
+          <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {g.items.map((c) => (
+              <div class="overflow-hidden rounded-card ring-1 ring-line-subtle">
+                <div class="h-24" style={`background:${c.hex}`} />
+                <div class="p-4">
+                  <p class="text-sm font-semibold">{c.name}</p>
+                  <p class="mt-1 font-mono text-xs text-fg-subtle">{c.hex} · {c.token}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-16 text-xs font-semibold tracking-[0.16em] text-fg-subtle uppercase">Tokens semánticos (los que usan los componentes)</p>
+    <div class="mt-4 divide-y divide-line-subtle rounded-card ring-1 ring-line-subtle">
+      {semantic.map(([name, use, cls]) => (
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-4">
+          <span class:list={['h-9 w-9 shrink-0 rounded-xl', cls]} />
+          <code class="min-w-0 text-sm font-semibold sm:w-56 sm:shrink-0">{name}</code>
+          <span class="text-sm text-fg-muted">{use}</span>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- 02 Tipografía -->
+  <Section tone="muted">
+    <SectionHeader number="02" kicker="Tipografía" title="Space Grotesk + Inter, escala fluida" align="left">
+      Los tamaños crecen solos entre móvil (375 px) y escritorio (1440 px). Sin serifas, ni en
+      legales.
+    </SectionHeader>
+    <div class="mt-12 divide-y divide-line-subtle rounded-card bg-surface ring-1 ring-line-subtle">
+      {typeScale.map(([token, label, sample, cls]) => (
+        <div class="grid gap-3 px-6 py-7 md:grid-cols-[220px_1fr] md:items-baseline">
+          <div>
+            <code class="text-sm font-semibold">{token}</code>
+            <p class="mt-1 text-xs text-fg-subtle">{label}</p>
+          </div>
+          <p class={cls}>{sample}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- 03 Logo e isotipo -->
+  <Section tone="light">
+    <SectionHeader number="03" kicker="Logotipo" title="Vectores del Logo Kit v1" align="left">
+      Mínimo 120 px de ancho; por debajo, solo el isotipo. La V-check también funciona como motivo
+      gráfico.
+    </SectionHeader>
+    <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      <div class="flex h-44 items-center justify-center rounded-card bg-surface-muted p-8"><Logo tagline class="h-16 w-auto" /></div>
+      <div class="flex h-44 items-center justify-center rounded-card bg-surface-inverse p-8"><Logo tone="negativo" tagline class="h-16 w-auto" /></div>
+      <div class="flex h-44 items-center justify-center rounded-card bg-surface-ink p-8"><Logo tone="negativo" class="h-10 w-auto" /></div>
+      <div class="flex h-44 items-center justify-center gap-8 rounded-card bg-surface-muted p-8">
+        <Logo variant="isotipo" class="h-14 w-auto" />
+        <CheckMark class="h-14 w-auto text-accent" animate />
+      </div>
+    </div>
+  </Section>
+
+  <!-- 04 Botones y chips -->
+  <Section tone="muted">
+    <SectionHeader number="04" kicker="Acciones" title="Botones y chips" align="left" />
+    <div class="mt-12 grid gap-5 lg:grid-cols-2">
+      <div class="flex flex-wrap items-center gap-3 rounded-card bg-surface p-8 ring-1 ring-line-subtle">
+        <Button>Primario</Button>
+        <Button variant="ghost">Ghost</Button>
+        <Button variant="dark">Oscuro</Button>
+        <Button icon="arrow-right">Con ícono</Button>
+        <Button size="sm">Chico</Button>
+        <Button size="lg" icon="whatsapp" iconPosition="start">Grande</Button>
+      </div>
+      <div class="on-dark flex flex-wrap items-center gap-3 rounded-card bg-surface-inverse p-8">
+        <Button>Primario</Button>
+        <Button variant="secondary">Secundario</Button>
+        <Button variant="secondary" icon="whatsapp" iconPosition="start">WhatsApp</Button>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 rounded-card bg-surface p-8 ring-1 ring-line-subtle">
+        <Chip>Aprende</Chip>
+        <Chip tone="aqua">Así funciona</Chip>
+        <Chip tone="soft">Voces reales</Chip>
+        <Chip tone="ink" isotipo={false}>Sin isotipo</Chip>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 rounded-card bg-surface-inverse p-8">
+        <Chip tone="glass">Detrás de Convalor</Chip>
+        <Chip tone="aqua">Aprobado</Chip>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 05 Componentes -->
+  <Section tone="light">
+    <SectionHeader number="05" kicker="Componentes" title="Tarjetas, cifras y testimonios" align="left" />
+    <div class="mt-12 grid gap-5 md:grid-cols-3">
+      <FeatureCard icon="clock" title="Respuesta en 48 horas">Cuando necesitas liquidez, cada día cuenta.</FeatureCard>
+      <FeatureCard icon="doc" title="Condiciones claras" tone="muted">Sabes exactamente qué firmas.</FeatureCard>
+      <FeatureCard icon="shield" title="Tu inmueble respalda" tone="navy">El valor de tu propiedad es tu respaldo.</FeatureCard>
+    </div>
+    <div class="mt-5 grid gap-5 md:grid-cols-2">
+      <div class="flex gap-12 rounded-card bg-surface-muted p-10">
+        <Stat value="11" prefix="+" label="Años de experiencia" />
+        <Stat value="48" suffix=" h" label="Respuesta máxima" />
+      </div>
+      <div class="on-dark flex gap-12 rounded-card bg-surface-inverse p-10">
+        <Stat value="3" label="Pasos" tone="dark" />
+        <Stat value="100" suffix="%" label="Digital" tone="dark" />
+      </div>
+    </div>
+    <div class="mt-5 grid gap-5 md:grid-cols-2">
+      <Testimonial quote="Resolví una urgencia sin poner en riesgo lo que más me costó construir." name="Nombre" detail="Querétaro" />
+      <Testimonial quote="En dos días ya tenía respuesta." name="Nombre" detail="Negocio propio" tone="navy" />
+    </div>
+  </Section>
+
+  <!-- 06 Formularios y acordeón -->
+  <Section tone="muted">
+    <SectionHeader number="06" kicker="Formularios" title="Campos y preguntas frecuentes" align="left" />
+    <div class="mt-12 grid gap-5 lg:grid-cols-2">
+      <form class="grid gap-5 rounded-card bg-surface p-8 ring-1 ring-line-subtle" onsubmit="return false">
+        <Field id="demo-nombre" label="Nombre completo" placeholder="Tu nombre" required autocomplete="name" />
+        <Field id="demo-tel" label="WhatsApp" type="tel" placeholder="442 000 0000" hint="Te escribimos solo para dar seguimiento." autocomplete="tel" />
+        <Field id="demo-uso" label="¿Para qué lo necesitas?" type="select" placeholder="Elige una opción" options={['Negocio o proyecto', 'Necesidad puntual', 'Otra']} />
+        <Field id="demo-err" label="Correo" type="email" placeholder="tu@correo.com" error="Revisa el formato del correo." />
+        <Button type="submit" class="w-full">Enviar</Button>
+      </form>
+      <Accordion items={[
+        { q: '¿Puedo perder mi propiedad?', a: 'No por el simple hecho de solicitar el préstamo.' },
+        { q: '¿Cuánto tarda el proceso?', a: 'Máximo 48 horas con documentos completos.' },
+        { q: '¿Puedo liquidar antes?', a: 'Sí, sin sorpresas.' },
+      ]} />
+    </div>
+  </Section>
+
+  <!-- 07 Íconos y tokens -->
+  <Section tone="light">
+    <SectionHeader number="07" kicker="Íconos y medidas" title="Trazo 1.8, puntas redondeadas" align="left" />
+    <div class="mt-12 grid grid-cols-3 gap-3 sm:grid-cols-6 lg:grid-cols-8">
+      {iconNames.map((name) => (
+        <div class="flex flex-col items-center gap-3 rounded-2xl bg-surface-muted px-2 py-5">
+          <Icon name={name} class="h-6 w-6 text-fg" />
+          <code class="text-[0.6875rem] text-fg-subtle">{name}</code>
+        </div>
+      ))}
+    </div>
+    <dl class="mt-12 divide-y divide-line-subtle rounded-card ring-1 ring-line-subtle">
+      {tokens.map(([k, v]) => (
+        <div class="grid gap-2 px-6 py-5 sm:grid-cols-[180px_1fr]">
+          <dt class="text-sm font-semibold">{k}</dt>
+          <dd class="text-sm text-fg-muted">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  </Section>
+</BaseLayout>

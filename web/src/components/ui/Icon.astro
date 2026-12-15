@@ -1,0 +1,39 @@
+---
+import { ICONS, FILLED_ICONS, type IconName } from '../../lib/icons';
+
+interface Props {
+  name: IconName;
+  class?: string;
+  strokeWidth?: number;
+  label?: string;
+}
+
+const { name, class: className = 'h-5 w-5', strokeWidth = 1.8, label } = Astro.props;
+const filled = name in FILLED_ICONS;
+const d = filled
+  ? FILLED_ICONS[name as keyof typeof FILLED_ICONS]
+  : ICONS[name as keyof typeof ICONS];
+const role = label ? 'img' : undefined;
+const hidden = label ? undefined : ('true' as const);
+---
+
+{
+  filled ? (
+    <svg class={className} viewBox="0 0 24 24" fill="currentColor" role={role} aria-label={label} aria-hidden={hidden}>
+      <path d={d} />
+    </svg>
+  ) : (
+    <svg
+      class={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width={strokeWidth}
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      role={role} aria-label={label} aria-hidden={hidden}
+    >
+      <path d={d} />
+    </svg>
+  )
+}

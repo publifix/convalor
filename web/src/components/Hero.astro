@@ -1,6 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import heroPhoto from '../assets/photos/hero-personas.jpg';
+import Button from './ui/Button.astro';
+import Chip from './ui/Chip.astro';
+import Icon from './ui/Icon.astro';
 import { WHATSAPP_NUMBER } from '../lib/constants';
 import { whatsappLink } from '../lib/loan';
 
@@ -9,10 +12,10 @@ const whatsappHref = whatsappLink(
   'Hola, quiero solicitar mi préstamo por WhatsApp con Convalor.',
 );
 
-const trustPoints = ['Más de 11 años de experiencia', 'Respuesta en 48 horas', 'Condiciones claras'];
+const trustPoints = ['+11 años de experiencia', 'Respuesta en máximo 48 horas', 'Condiciones claras'];
 ---
 
-<section id="inicio" class="relative isolate overflow-hidden bg-navy text-white">
+<section id="inicio" class="on-dark relative isolate overflow-hidden bg-surface-inverse text-white">
   <Image
     src={heroPhoto}
     alt="Emprendedores atendiendo su negocio en Querétaro"
@@ -23,49 +26,41 @@ const trustPoints = ['Más de 11 años de experiencia', 'Respuesta en 48 horas',
     fetchpriority="high"
     quality={70}
   />
-  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/85 to-navy/50" aria-hidden="true"></div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/80 to-navy/40" aria-hidden="true"></div>
   <div class="absolute inset-0 -z-10 bg-gradient-to-r from-navy/95 via-navy/60 to-transparent" aria-hidden="true"></div>
 
-  <div class="mx-auto flex max-w-content flex-col gap-10 px-5 py-24 sm:px-8 sm:py-32 lg:py-40">
-    <div class="max-w-2xl">
-      <p class="kicker text-aqua-300">Préstamos con garantía inmobiliaria</p>
+  <div class="container-wide flex min-h-[min(88svh,820px)] flex-col justify-center py-20 sm:py-28">
+    <div class="max-w-3xl">
+      <Chip tone="glass">Préstamos con garantía inmobiliaria</Chip>
 
-      <h1 class="mt-4 font-heading text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-        Tu Patrimonio. <span class="text-aqua-500">Tu Solución.</span>
+      <h1 class="mt-6 font-heading text-display font-bold">
+        Tu Patrimonio.<br /><span class="text-accent">Tu Solución.</span>
       </h1>
 
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl">
+      <p class="mt-6 max-w-xl text-lead text-white/80">
         Convierte el valor de tu propiedad en liquidez real. Respuesta en máximo 48 horas, sin
         letras chiquitas.
       </p>
 
-      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-        <a href="#calculadora" class="btn-primary">
-          Calcula tu préstamo
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 5v14M5 12l7 7 7-7" />
-          </svg>
-        </a>
-        <a href={whatsappHref} target="_blank" rel="noopener" class="btn-secondary">
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+        <Button href="#calculadora" size="lg" icon="arrow-down">Calcula tu préstamo</Button>
+        <Button href={whatsappHref} variant="secondary" size="lg" icon="whatsapp" iconPosition="start" external>
           Solicita por WhatsApp
-        </a>
+        </Button>
       </div>
 
-      <dl class="mt-14 grid grid-cols-1 gap-x-6 gap-y-4 border-t border-white/15 pt-8 sm:grid-cols-3">
+      <ul class="mt-14 flex flex-col gap-4 border-t border-line-inverse pt-8 sm:flex-row sm:flex-wrap sm:gap-x-10">
         {
           trustPoints.map((point) => (
-            <div class="flex items-center gap-3">
-              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-aqua-500/15 text-aqua-300">
-                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 12l5 5L20 6" />
-                </svg>
+            <li class="flex items-center gap-3">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent-text-inverse">
+                <Icon name="check" class="h-3.5 w-3.5" strokeWidth={3} />
               </span>
-              <dt class="sr-only">Diferenciador</dt>
-              <dd class="text-sm font-medium text-white/85">{point}</dd>
-            </div>
+              <span class="text-sm font-medium text-white/85">{point}</span>
+            </li>
           ))
         }
-      </dl>
+      </ul>
     </div>
   </div>
 </section>

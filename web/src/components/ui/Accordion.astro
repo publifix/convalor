@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  items: { q: string; a: string }[];
+  class?: string;
+}
+const { items, class: className = '' } = Astro.props;
+---
+
+<div class:list={['divide-y divide-line-subtle rounded-card bg-surface ring-1 ring-line-subtle', className]}>
+  {
+    items.map((item) => (
+      <details class="group px-6 sm:px-8" name="faq">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-6 text-left font-heading text-base font-semibold text-fg sm:text-lg [&::-webkit-details-marker]:hidden">
+          {item.q}
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-aqua-700 transition duration-300 group-open:rotate-45 group-open:bg-accent group-open:text-ink">
+            <Icon name="plus" class="h-4 w-4" strokeWidth={2.2} />
+          </span>
+        </summary>
+        <p class="pr-10 pb-6 leading-relaxed text-fg-muted">{item.a}</p>
+      </details>
+    ))
+  }
+</div>

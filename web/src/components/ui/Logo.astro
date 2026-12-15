@@ -1,0 +1,39 @@
+---
+/**
+ * Logotipo oficial (vectores normalizados del Logo Kit v1).
+ * Manual de Marca §02: tamaño mínimo 120 px digital; por debajo usar variant="isotipo".
+ */
+import color from '../../assets/logo/convalor-logo-sin-tagline-color.svg?raw';
+import negativo from '../../assets/logo/convalor-logo-sin-tagline-negativo.svg?raw';
+import colorTagline from '../../assets/logo/convalor-logo-tagline-color.svg?raw';
+import negativoTagline from '../../assets/logo/convalor-logo-tagline-negativo.svg?raw';
+import isotipo from '../../assets/logo/convalor-isotipo-aqua.svg?raw';
+
+interface Props {
+  tone?: 'color' | 'negativo';
+  tagline?: boolean;
+  variant?: 'logo' | 'isotipo';
+  class?: string;
+}
+
+const { tone = 'color', tagline = false, variant = 'logo', class: className = 'h-8 w-auto' } =
+  Astro.props;
+
+const svg =
+  variant === 'isotipo'
+    ? isotipo
+    : tone === 'negativo'
+      ? tagline
+        ? negativoTagline
+        : negativo
+      : tagline
+        ? colorTagline
+        : color;
+
+// Quita width/height fijos para que el tamaño lo controle la clase.
+const html = svg
+  .replace(/\s(width|height)="[^"]*"/g, '')
+  .replace('<svg', `<svg class="${className}" focusable="false"`);
+---
+
+<Fragment set:html={html} />

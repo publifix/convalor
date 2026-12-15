@@ -1,0 +1,56 @@
+---
+/**
+ * Campo de formulario con etiqueta, ayuda y error (colores funcionales del manual).
+ */
+interface Props {
+  id: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'number' | 'select' | 'textarea';
+  placeholder?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  options?: string[];
+  autocomplete?: string;
+}
+
+const {
+  id,
+  label,
+  type = 'text',
+  placeholder,
+  hint,
+  error,
+  required = false,
+  options = [],
+  autocomplete,
+} = Astro.props;
+
+const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
+const base =
+  'w-full rounded-field border bg-surface px-4 py-3 text-base text-fg placeholder:text-fg-subtle transition focus:outline-none focus:ring-4';
+const state = error
+  ? 'border-error focus:border-error focus:ring-error/15'
+  : 'border-line hover:border-mist-500 focus:border-accent focus:ring-accent/20';
+---
+
+<div class="flex flex-col gap-2">
+  <label for={id} class="text-sm font-semibold text-fg">
+    {label}
+    {required && <span class="text-accent-text" aria-hidden="true">*</span>}
+  </label>
+  {
+    type === 'select' ? (
+      <select id={id} name={id} required={required} aria-invalid={error ? 'true' : undefined} aria-describedby={describedBy} class:list={[base, state, 'appearance-none']}>
+        {placeholder && <option value="">{placeholder}</option>}
+        {options.map((o) => <option>{o}</option>)}
+      </select>
+    ) : type === 'textarea' ? (
+      <textarea id={id} name={id} rows="4" placeholder={placeholder} required={required} aria-invalid={error ? 'true' : undefined} aria-describedby={describedBy} class:list={[base, state]} />
+    ) : (
+      <input id={id} name={id} type={type} placeholder={placeholder} required={required} autocomplete={autocomplete} aria-invalid={error ? 'true' : undefined} aria-describedby={describedBy} class:list={[base, state]} />
+    )
+  }
+  {hint && !error && <p id={`${id}-hint`} class="text-xs text-fg-subtle">{hint}</p>}
+  {error && <p id={`${id}-error`} class="text-xs font-medium text-error">{error}</p>}
+</div>

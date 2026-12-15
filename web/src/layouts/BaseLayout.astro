@@ -1,33 +1,43 @@
 ---
 import '../styles/global.css';
 import { withBase } from '../lib/url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/ui/WhatsAppFloat.astro';
 
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
+  chrome?: boolean;
 }
 
 const {
   title = 'Convalor — Tu Patrimonio. Tu Solución.',
   description = 'Préstamos con garantía inmobiliaria en Querétaro. Convierte el valor de tu propiedad en liquidez real, con respuesta en máximo 48 horas y condiciones claras.',
+  noindex = false,
+  chrome = true,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es-MX">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#0A1F2E" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Convalor" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
     <meta property="og:locale" content="es_MX" />
     <meta name="twitter:card" content="summary" />
 
@@ -35,14 +45,55 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" type="image/png" sizes="192x192" href={withBase('icon-192.png')} />
     <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
   </head>
   <body>
-    <slot />
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-control focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:text-white"
+    >
+      Saltar al contenido
+    </a>
+    {chrome && <Header />}
+    <main id="contenido">
+      <slot />
+    </main>
+    {chrome && <Footer />}
+    {chrome && <WhatsAppFloat />}
+
+    <script>
+      // Aparición al hacer scroll + contador de cifras. Respeta "reducir movimiento".
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const countUp = (el: HTMLElement) => {
+        const target = Number(el.dataset.countTo);
+        if (!target || reduce) return;
+        const start = performance.now();
+        const dur = 1200;
+        const tick = (now: number) => {
+          const p = Math.min((now - start) / dur, 1);
+          el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 4))));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        el.textContent = '0';
+        requestAnimationFrame(tick);
+      };
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const el = entry.target as HTMLElement;
+            el.classList.add('is-visible');
+            el.querySelectorAll<HTMLElement>('[data-count-to]').forEach(countUp);
+            io.unobserve(el);
+          }
+        },
+        { rootMargin: '0px 0px -10% 0px', threshold: 0.1 },
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    </script>
   </body>
 </html>
