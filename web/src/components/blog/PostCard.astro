@@ -9,8 +9,10 @@ interface Props {
   post: Post;
   size?: 'md' | 'lg';
   index?: number;
+  /** Nivel del título según la página (h2 si no hay otro h2 antes). */
+  as?: 'h2' | 'h3';
 }
-const { post, size = 'md', index = 0 } = Astro.props;
+const { post, size = 'md', index = 0, as: Heading = 'h3' } = Astro.props;
 const { title, description, pillar, pubDate } = post.data;
 const lg = size === 'lg';
 ---
@@ -24,6 +26,8 @@ const lg = size === 'lg';
     <PostVisual
       slug={post.id}
       large={lg}
+      eager={lg}
+      sizes={lg ? '(min-width: 768px) 50vw, 92vw' : undefined}
       class:list={['transition duration-700 group-hover:scale-[1.03]', lg ? 'aspect-[16/10] md:h-full md:aspect-auto md:min-h-[22rem]' : 'aspect-[16/10]']}
     />
     <div class="absolute top-4 left-4"><Chip tone="ink">{PILLAR_META[pillar].label}</Chip></div>
@@ -34,9 +38,9 @@ const lg = size === 'lg';
       <span aria-hidden="true">·</span>
       <span>{readingMinutes(post.body)} min de lectura</span>
     </p>
-    <h3 class:list={['mt-3 font-heading font-bold text-fg', lg ? 'text-h3 sm:text-[2rem] sm:leading-tight' : 'text-xl leading-snug']}>
+    <Heading class:list={['mt-3 font-heading font-bold text-fg', lg ? 'text-h3 sm:text-[2rem] sm:leading-tight' : 'text-xl leading-snug']}>
       <a href={withBase(`blog/${post.id}`)} class="after:absolute after:inset-0">{title}</a>
-    </h3>
+    </Heading>
     <p class:list={['mt-3 text-fg-muted', lg ? 'text-base' : 'line-clamp-3 text-sm']}>{description}</p>
     <span class="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-accent-text">
       Leer artículo <Icon name="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1" strokeWidth={2.2} />

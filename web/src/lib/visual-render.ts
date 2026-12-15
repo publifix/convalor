@@ -18,5 +18,5 @@ export async function renderVisual(opts: { slug: string; estilo?: Estilo; paleta
   const base = await sharp(Buffer.from(postVisualSvg(opts))).png().toBuffer();
   const noise = await sharp(grain(width, height), { raw: { width, height, channels: 1 } }).png().toBuffer();
   const img = sharp(base).composite([{ input: noise, blend: 'soft-light' }]);
-  return format === 'jpeg' ? img.jpeg({ quality: 84, mozjpeg: true }).toBuffer() : img.webp({ quality: 80 }).toBuffer();
+  return format === 'jpeg' ? img.jpeg({ quality: 84, mozjpeg: true }).toBuffer() : img.webp({ quality: width <= 800 ? 70 : 76, effort: 6 }).toBuffer();
 }

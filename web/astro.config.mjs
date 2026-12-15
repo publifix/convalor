@@ -2,7 +2,12 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
-const BASE = '/convalor/';
+/**
+ * Dominio y ruta base, parametrizados para el lanzamiento con dominio propio.
+ * SITE_URL=https://convalor.mx BASE_PATH=/ npm run build  → canonical, sitemap, robots y OG usan el dominio.
+ */
+const SITE = process.env.SITE_URL || 'https://publifix.github.io';
+const BASE = process.env.BASE_PATH || '/convalor/';
 
 /**
  * En los artículos (.md) los enlaces internos se escriben como "/simulador".
@@ -19,7 +24,7 @@ function remarkBaseLinks() {
 }
 
 export default defineConfig({
-  site: 'https://publifix.github.io',
+  site: SITE,
   base: BASE,
   markdown: { remarkPlugins: [remarkBaseLinks] },
   trailingSlash: 'never',
@@ -29,5 +34,7 @@ export default defineConfig({
   },
   build: {
     assets: '_assets',
+    // CSS en línea: elimina la petición que bloquea el primer pintado (Lighthouse).
+    inlineStylesheets: 'always',
   },
 });

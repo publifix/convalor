@@ -28,14 +28,14 @@ const rest = posts.filter((p) => p.id !== featured?.id);
     {
       featured && (
         <div class="mt-10">
-          <PostCard post={featured} size="lg" />
+          <PostCard post={featured} size="lg" as="h2" />
         </div>
       )
     }
     {
       rest.length > 0 && (
         <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {rest.map((p, i) => <PostCard post={p} index={i % 3} />)}
+          {rest.map((p, i) => <PostCard post={p} index={i % 3} as="h2" />)}
         </div>
       )
     }

@@ -30,9 +30,9 @@ const stats = [
 
   <div class="container-wide grid items-center gap-14 pt-10 pb-20 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-16 lg:pb-28">
     <div class="max-w-2xl">
-      <div data-reveal><Chip tone="soft">Préstamos con garantía inmobiliaria</Chip></div>
+      <div data-reveal="hero"><Chip tone="soft">Préstamos con garantía inmobiliaria</Chip></div>
 
-      <h1 class="mt-7 font-heading text-display font-bold" data-reveal style="--reveal-i:1">
+      <h1 class="mt-7 font-heading text-display font-bold" data-reveal="hero" style="--reveal-i:1">
         Tu Patrimonio.<br />
         <span class="relative inline-block">
           Tu Solución.
@@ -40,19 +40,19 @@ const stats = [
         </span>
       </h1>
 
-      <p class="mt-7 max-w-xl text-lead text-fg-muted" data-reveal style="--reveal-i:2">
+      <p class="mt-7 max-w-xl text-lead text-fg-muted" data-reveal="hero" style="--reveal-i:2">
         Convierte el valor de tu propiedad en liquidez real. Respuesta en máximo 48 horas, sin
         letras chiquitas.
       </p>
 
-      <div class="mt-10 flex flex-col gap-3 sm:flex-row" data-reveal style="--reveal-i:3">
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row" data-reveal="hero" style="--reveal-i:3">
         <Button href="#calculadora" size="lg" icon="arrow-down">Calcula tu préstamo</Button>
         <Button href={whatsappHref} variant="ghost" size="lg" icon="whatsapp" iconPosition="start" external>
           Solicita por WhatsApp
         </Button>
       </div>
 
-      <dl class="mt-12 grid max-w-lg grid-cols-3 divide-x divide-line" data-reveal style="--reveal-i:4">
+      <dl class="mt-12 grid max-w-lg grid-cols-3 divide-x divide-line" data-reveal="hero" style="--reveal-i:4">
         {
           stats.map((s) => (
             <div class="px-4 first:pl-0">
@@ -66,7 +66,7 @@ const stats = [
     </div>
 
     <!-- Composición visual -->
-    <div class="relative mx-auto w-full max-w-xl lg:max-w-none" data-reveal style="--reveal-i:2">
+    <div class="relative mx-auto w-full max-w-xl lg:max-w-none" data-reveal="hero" style="--reveal-i:2">
       <div class="relative overflow-hidden rounded-panel bg-mist-100 shadow-float">
         <Image
           src={casa}
@@ -76,7 +76,7 @@ const stats = [
           sizes="(min-width: 1024px) 45vw, 92vw"
           loading="eager"
           fetchpriority="high"
-          quality={78}
+          quality={68}
         />
         <div class="absolute inset-0 bg-gradient-to-t from-navy/45 via-transparent to-transparent" aria-hidden="true"></div>
       </div>

@@ -11,8 +11,10 @@ interface Props {
   /** Portada grande (true) o tarjeta (false). */
   large?: boolean;
   eager?: boolean;
+  sizes?: string;
 }
-const { slug, class: className = '', large = false, eager = false } = Astro.props;
+const { slug, class: className = '', large = false, eager = false, sizes } = Astro.props;
+const xs = withBase(`visual/${slug}-xs.webp`);
 const sm = withBase(`visual/${slug}-sm.webp`);
 const lg = withBase(`visual/${slug}.webp`);
 ---
@@ -20,8 +22,8 @@ const lg = withBase(`visual/${slug}.webp`);
 <div class:list={['relative overflow-hidden bg-surface-muted', className]}>
   <img
     src={large ? lg : sm}
-    srcset={`${sm} 800w, ${lg} 1600w`}
-    sizes={large ? '(min-width: 1200px) 1140px, 92vw' : '(min-width: 1024px) 40vw, 92vw'}
+    srcset={`${xs} 480w, ${sm} 800w, ${lg} 1600w`}
+    sizes={sizes ?? (large ? '(min-width: 1200px) 1140px, 92vw' : '(min-width: 1024px) 26vw, (min-width: 640px) 45vw, 92vw')}
     alt=""
     width={large ? 1600 : 800}
     height={large ? 900 : 500}

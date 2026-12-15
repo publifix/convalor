@@ -29,6 +29,7 @@
   --color-mist-100: #f2f3f3;
   --color-mist-300: #c9cfd1;
   --color-mist-500: #8b9598;
+  --color-mist-600: #646d70; /* texto secundario pequeño: AA sobre blanco, niebla y aqua 100 */
   --color-mist-700: #3d4547;
 
   --color-alert: #f5a623;
@@ -44,7 +45,7 @@
 
   --color-fg: var(--color-ink); /* texto principal */
   --color-fg-muted: var(--color-mist-700); /* subtítulos, cuerpo secundario */
-  --color-fg-subtle: var(--color-mist-500); /* metadatos, notas */
+  --color-fg-subtle: var(--color-mist-600); /* metadatos, notas */
   --color-fg-inverse: #ffffff;
 
   --color-accent: var(--color-aqua-500); /* CTA, cifras, "aprobado" */
@@ -247,6 +248,11 @@
   .js [data-reveal].is-visible {
     opacity: 1;
     transform: none;
+  }
+  /* En el primer pantallazo (hero) solo se desliza: visible desde el primer pintado (LCP). */
+  .js [data-reveal='hero'] {
+    opacity: 1;
+    transform: translateY(12px);
   }
   @media (prefers-reduced-motion: reduce) {
     .js [data-reveal] {

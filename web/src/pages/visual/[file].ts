@@ -22,6 +22,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
   return items.flatMap((item) => [
     { params: { file: `${item.id}.webp` }, props: { item, width: 1600, height: 900 } },
     { params: { file: `${item.id}-sm.webp` }, props: { item, width: 800, height: 500 } },
+    { params: { file: `${item.id}-xs.webp` }, props: { item, width: 480, height: 300 } },
   ]);
 };
 
