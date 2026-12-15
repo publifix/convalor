@@ -20,13 +20,12 @@ Frontmatter (lo valida `web/src/content.config.ts`; el build falla si no cumple)
 ---
 title: 'Título con la palabra clave al inicio (máx. 60–70 caracteres, límite 80)'
 description: 'Meta description de 140–160 caracteres (límite 80–170) con la palabra clave y un beneficio.'
-pubDate: AAAA-MM-DD        # la fecha del calendario; si es futura, el artículo no se muestra hasta ese día
+pubDate: AAAA-MM-DD        # la fecha del calendario; si es futura, se publica sola ese día (build diario 06:00)
 pillar: aprende            # aprende | asi-funciona | voces-reales | detras-de-convalor
 keyword: palabra clave principal
 tags: [tag1, tag2, tag3]
 audience: general          # negocio | liquidez | cripto | general
-cover: ./_img/<slug>.jpg
-coverAlt: 'Descripción literal de la foto'
+tone: navy                 # opcional: aqua | mist | navy | ink. Si no se pone, se elige sola por pilar
 faq:                       # 2–4 preguntas reales; generan acordeón + datos estructurados FAQPage
   - q: '¿Pregunta?'
     a: 'Respuesta corta (1–3 frases).'
@@ -45,12 +44,14 @@ Cuerpo (Markdown):
 - Cierra con una sección de resumen o "siguiente paso" (el CTA del simulador y el formulario
   de contacto ya los pone la plantilla; no los repitas).
 
-## 3. Imagen de portada
-- Guarda la portada en `web/src/content/blog/_img/<slug>.jpg`, horizontal, mínimo 1600 px de ancho,
-  máx. ~400 KB (`magick in.jpg -resize 1800x -quality 80 out.jpg` o PIL).
-- Orden de preferencia: foto que entregue Jerry → foto de stock libre (Unsplash/Pexels, anota el
-  crédito en el PR) → una sola generación con ElevenLabs (cuida créditos; nunca repetir).
-- Personas reales en contexto; nada de clichés de billetes, llaves o alcancías.
+## 3. Visual de portada (sin fotos)
+- El blog **no usa fotos**: la portada, las tarjetas y la imagen para compartir (Open Graph) son
+  plastas de degradado con la paleta Convalor y el check de la V, generadas solas desde el slug
+  (`web/src/lib/visual.ts`, componente `PostVisual`, imagen `/og/<slug>.jpg`).
+- Nunca esperes ni pidas una foto para publicar. Usa `tone` solo para variar si dos artículos
+  seguidos salen con la misma familia de color (aprende: aqua/mist/navy; así funciona: navy/aqua;
+  voces reales: mist/aqua; detrás de Convalor: ink/navy).
+- `cover`/`coverAlt` siguen siendo opcionales en el esquema, pero no se usan en el diseño.
 
 ## 4. Piezas para redes: `contenido/redes/<slug>.md`
 Sigue "Piezas derivadas por artículo" de la matriz: carrusel (6–8 slides), guion de reel
@@ -74,5 +75,14 @@ y una frase para quote card. Enlace al artículo: `https://publifix.github.io/co
 2. Cambia el estado del tema en la matriz a `en PR`.
 3. Rama `claude/blog-<slug>`, commit, push y PR a `main` con: título, palabra clave, pilar,
    enlaces internos usados, créditos de la imagen y pendientes `TODO(convalor)`.
-4. Responde con el enlace al PR y un resumen (título, descripción y la lista de piezas para redes).
-   Al fusionar el PR, el artículo se publica solo (GitHub Pages).
+4. **REGLA (Jerry): siempre entrega una vista previa de cada artículo.** Antes de responder:
+   - Levanta `npx astro preview` y toma capturas del artículo en escritorio (1440 px) y móvil
+     (390 px) con Playwright (Chrome en `/usr/bin/google-chrome`); revisa que no haya desbordes
+     ni errores de consola. Guarda las capturas en
+     `/mnt/project-files/blog/previews/<slug>-1440.jpg` y `-390.jpg` y adjúntalas en la respuesta.
+   - Incluye el enlace en vivo de la rama: `https://publifix.github.io/convalor/blog/<slug>`
+     (las ramas `claude/**` se publican en esa URL tras el deploy; verifica que ya cargue).
+   - Si `pubDate` es futura, el artículo no se genera: para la vista previa compila con la fecha
+     de hoy en local y restaura la fecha del calendario antes del commit.
+5. Responde con la vista previa, el enlace al PR y un resumen (título, descripción y la lista
+   de piezas para redes). Al fusionar el PR, el artículo se publica solo (GitHub Pages).

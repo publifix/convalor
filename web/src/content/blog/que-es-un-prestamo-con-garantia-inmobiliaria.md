@@ -6,8 +6,6 @@ pillar: aprende
 keyword: préstamo con garantía inmobiliaria
 tags: [garantía inmobiliaria, liquidez, educación financiera]
 audience: general
-cover: ./_img/que-es-garantia-inmobiliaria.jpg
-coverAlt: 'Fachada de una casa moderna de líneas limpias'
 featured: true
 faq:
   - q: '¿Tengo que entregar las escrituras de mi casa?'

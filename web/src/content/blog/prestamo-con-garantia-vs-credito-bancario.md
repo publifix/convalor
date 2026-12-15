@@ -6,8 +6,6 @@ pillar: aprende
 keyword: préstamo con garantía vs crédito bancario
 tags: [comparativa, banco, garantía inmobiliaria]
 audience: negocio
-cover: ./_img/garantia-vs-banco.jpg
-coverAlt: 'Persona llenando una solicitud en su laptop'
 reel: 3-pasos
 faq:
   - q: '¿Es más caro que un crédito bancario?'

@@ -4,7 +4,10 @@ Fuente de verdad del blog. Claude la lee cuando le piden **"redacta el siguiente
 toma la primera fila con estado `pendiente`, escribe el artículo y sus piezas para redes,
 y cambia el estado a `en PR`. Cuando el PR se fusiona, el estado pasa a `publicado`.
 
-- **Ritmo:** 1 artículo por semana, se publica el **martes**.
+- **Ritmo:** 1 artículo por semana, se publica el **martes**. Se puede redactar y fusionar por
+  adelantado: el sitio se reconstruye cada día a las 06:00 y el artículo aparece solo en su fecha.
+- **Visual:** sin fotos; cada artículo usa una plasta de degradado de la paleta (se genera sola).
+- **Vista previa:** cada artículo se entrega con capturas en escritorio y móvil y su enlace.
 - **De cada artículo salen piezas para redes** (ver "Piezas derivadas" abajo), que alimentan
   la semana *siguiente* en Facebook e Instagram (@prestamoconvalor).
 - **Pilares** (los mismos del Manual de Redes Sociales):

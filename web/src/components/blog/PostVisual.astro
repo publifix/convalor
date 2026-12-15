@@ -1,0 +1,21 @@
+---
+/**
+ * Plasta de degradado con la paleta Convalor (sustituye a la foto de portada).
+ * Se genera sola a partir del slug y del pilar; `tone` en el frontmatter la fuerza.
+ */
+import { postVisualSvg, type VisualTone } from '../../lib/visual';
+
+interface Props {
+  slug: string;
+  pillar: string;
+  tone?: VisualTone;
+  class?: string;
+  /** Proporción del SVG (el contenedor decide el tamaño final; el SVG recorta sin deformar). */
+  width?: number;
+  height?: number;
+}
+const { slug, pillar, tone, class: className = '', width = 1600, height = 900 } = Astro.props;
+const svg = postVisualSvg({ slug, pillar, tone, width, height, idPrefix: `pv-${slug.slice(0, 12)}-${width}` });
+---
+
+<div class:list={['relative overflow-hidden [&>svg]:absolute [&>svg]:inset-0 [&>svg]:h-full [&>svg]:w-full', className]} aria-hidden="true" set:html={svg} />

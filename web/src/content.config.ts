@@ -22,8 +22,11 @@ const blog = defineCollection({
       keyword: z.string(),
       tags: z.array(z.string()).default([]),
       audience: z.enum(['negocio', 'liquidez', 'cripto', 'general']).default('general'),
-      cover: image(),
-      coverAlt: z.string(),
+      /** Visual de portada: plasta de degradado automática. `tone` fuerza la familia de color. */
+      tone: z.enum(['aqua', 'navy', 'mist', 'ink']).optional(),
+      /** Opcional: foto de portada (solo si se tiene; nunca bloquea la publicación). */
+      cover: image().optional(),
+      coverAlt: z.string().optional(),
       author: z.string().default('Equipo Convalor'),
       /** Preguntas frecuentes del artículo → acordeón + datos estructurados FAQPage. */
       faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),

@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import PostVisual from './PostVisual.astro';
 import Chip from '../ui/Chip.astro';
 import Icon from '../ui/Icon.astro';
 import { PILLAR_META, formatDate, readingMinutes, type Post } from '../../lib/blog';
@@ -11,7 +11,7 @@ interface Props {
   index?: number;
 }
 const { post, size = 'md', index = 0 } = Astro.props;
-const { title, description, cover, coverAlt, pillar, pubDate } = post.data;
+const { title, description, pillar, pubDate, tone } = post.data;
 const lg = size === 'lg';
 ---
 
@@ -21,13 +21,13 @@ const lg = size === 'lg';
   style={`--reveal-i:${index}`}
 >
   <div class="relative overflow-hidden">
-    <Image
-      src={cover}
-      alt={coverAlt}
-      class:list={['w-full object-cover transition duration-700 group-hover:scale-[1.03]', lg ? 'aspect-[16/10] md:h-full md:aspect-auto' : 'aspect-[16/10]']}
-      widths={[400, 640, 960]}
-      sizes={lg ? '(min-width: 768px) 55vw, 92vw' : '(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw'}
-      quality={72}
+    <PostVisual
+      slug={post.id}
+      pillar={pillar}
+      tone={tone}
+      width={lg ? 1200 : 960}
+      height={lg ? 900 : 600}
+      class:list={['transition duration-700 group-hover:scale-[1.03]', lg ? 'aspect-[16/10] md:h-full md:aspect-auto md:min-h-[22rem]' : 'aspect-[16/10]']}
     />
     <div class="absolute top-4 left-4"><Chip tone="ink">{PILLAR_META[pillar].label}</Chip></div>
   </div>

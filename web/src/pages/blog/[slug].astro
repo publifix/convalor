@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Chip from '../../components/ui/Chip.astro';
@@ -13,6 +12,7 @@ import Toc from '../../components/blog/Toc.astro';
 import Share from '../../components/blog/Share.astro';
 import Reel from '../../components/blog/Reel.astro';
 import PostCard from '../../components/blog/PostCard.astro';
+import PostVisual from '../../components/blog/PostVisual.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import { getPosts, related, formatDate, readingMinutes, PILLAR_META } from '../../lib/blog';
 import { withBase } from '../../lib/url';
@@ -53,6 +53,7 @@ const jsonLd: Record<string, unknown>[] = [
     publisher: { '@type': 'Organization', name: 'Convalor', logo: { '@type': 'ImageObject', url: new URL(withBase('icon-512.png'), Astro.site).href } },
     mainEntityOfPage: url,
     inLanguage: 'es-MX',
+    image: new URL(withBase(`og/${post.id}.jpg`), Astro.site).href,
     wordCount: (post.body ?? '').split(/\s+/).length,
   },
   {
@@ -77,7 +78,7 @@ const jsonLd: Record<string, unknown>[] = [
 <BaseLayout
   title={`${d.title} | Convalor`}
   description={d.description}
-  image={d.cover}
+  ogImage={withBase(`og/${post.id}.jpg`)}
   type="article"
   publishedTime={d.pubDate}
   modifiedTime={d.updatedDate}
@@ -117,7 +118,7 @@ const jsonLd: Record<string, unknown>[] = [
         </div>
       </div>
       <div class="container-content pb-4">
-        <Image src={d.cover} alt={d.coverAlt} class="aspect-[21/9] w-full rounded-panel object-cover shadow-float" widths={[640, 960, 1280, 1600]} sizes="(min-width: 1200px) 1140px, 92vw" loading="eager" fetchpriority="high" quality={76} />
+        <PostVisual slug={post.id} pillar={d.pillar} tone={d.tone} width={1800} height={640} class="aspect-[16/9] w-full rounded-panel shadow-float sm:aspect-[21/8]" />
       </div>
     </header>
 

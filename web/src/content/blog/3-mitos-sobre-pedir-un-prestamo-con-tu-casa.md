@@ -6,8 +6,6 @@ pillar: aprende
 keyword: préstamo con tu casa como garantía
 tags: [mitos, garantía inmobiliaria, educación financiera]
 audience: liquidez
-cover: ./_img/mitos-prestamo-casa.jpg
-coverAlt: 'Pareja sentada en el piso de su casa nueva con su perro'
 reel: 3-mitos
 faq:
   - q: '¿Me pueden quitar la casa por pedir el préstamo?'
