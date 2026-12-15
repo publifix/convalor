@@ -18,7 +18,7 @@ const posts = (await getPosts()).filter((p) => p.data.pillar === pillar);
 ---
 
 <BaseLayout title={`${meta.label} · Blog de Convalor`} description={`${meta.desc} Artículos del blog de Convalor.`}>
-  <PageHero kicker="Aprende · Blog" title={meta.label} crumbs={[{ label: 'Blog', href: withBase('blog') }, { label: meta.label }]}>
+  <PageHero kicker="Aprende · Blog" title={meta.label} crumbs={[{ label: 'Blog', href: withBase('blog') }, { label: meta.label }]} visual={`pilar-${pillar}`}>
     {meta.desc}
   </PageHero>
   <Section tone="light" spacing="sm">

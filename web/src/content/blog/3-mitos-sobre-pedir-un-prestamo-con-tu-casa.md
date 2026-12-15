@@ -2,6 +2,8 @@
 title: '3 mitos sobre pedir un préstamo con tu casa como garantía'
 description: '¿Pierdes tu casa? ¿Tarda meses? ¿Es solo para bancos grandes? Desmentimos los 3 mitos más comunes del préstamo con garantía inmobiliaria.'
 pubDate: 2026-12-15
+estilo: esferas
+paleta: arena
 pillar: aprende
 keyword: préstamo con tu casa como garantía
 tags: [mitos, garantía inmobiliaria, educación financiera]

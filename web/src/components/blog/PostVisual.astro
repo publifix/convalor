@@ -1,21 +1,33 @@
 ---
 /**
- * Plasta de degradado con la paleta Convalor (sustituye a la foto de portada).
- * Se genera sola a partir del slug y del pilar; `tone` en el frontmatter la fuerza.
+ * Visual generativo del artículo (sustituye a la foto de portada).
+ * Las imágenes se generan en el build: /visual/<slug>.webp y /visual/<slug>-sm.webp.
  */
-import { postVisualSvg, type VisualTone } from '../../lib/visual';
+import { withBase } from '../../lib/url';
 
 interface Props {
   slug: string;
-  pillar: string;
-  tone?: VisualTone;
   class?: string;
-  /** Proporción del SVG (el contenedor decide el tamaño final; el SVG recorta sin deformar). */
-  width?: number;
-  height?: number;
+  /** Portada grande (true) o tarjeta (false). */
+  large?: boolean;
+  eager?: boolean;
 }
-const { slug, pillar, tone, class: className = '', width = 1600, height = 900 } = Astro.props;
-const svg = postVisualSvg({ slug, pillar, tone, width, height, idPrefix: `pv-${slug.slice(0, 12)}-${width}` });
+const { slug, class: className = '', large = false, eager = false } = Astro.props;
+const sm = withBase(`visual/${slug}-sm.webp`);
+const lg = withBase(`visual/${slug}.webp`);
 ---
 
-<div class:list={['relative overflow-hidden [&>svg]:absolute [&>svg]:inset-0 [&>svg]:h-full [&>svg]:w-full', className]} aria-hidden="true" set:html={svg} />
+<div class:list={['relative overflow-hidden bg-surface-muted', className]}>
+  <img
+    src={large ? lg : sm}
+    srcset={`${sm} 800w, ${lg} 1600w`}
+    sizes={large ? '(min-width: 1200px) 1140px, 92vw' : '(min-width: 1024px) 40vw, 92vw'}
+    alt=""
+    width={large ? 1600 : 800}
+    height={large ? 900 : 500}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    decoding="async"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+</div>

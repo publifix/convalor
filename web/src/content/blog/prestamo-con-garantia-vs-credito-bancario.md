@@ -2,6 +2,8 @@
 title: 'Préstamo con garantía inmobiliaria vs. crédito bancario'
 description: 'Comparamos el préstamo con garantía inmobiliaria y el crédito bancario tradicional: requisitos, tiempos, montos y para quién conviene cada uno.'
 pubDate: 2026-12-15
+estilo: ondas
+paleta: laguna
 pillar: aprende
 keyword: préstamo con garantía vs crédito bancario
 tags: [comparativa, banco, garantía inmobiliaria]

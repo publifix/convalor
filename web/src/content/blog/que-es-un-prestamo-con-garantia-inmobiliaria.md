@@ -2,6 +2,8 @@
 title: '¿Qué es un préstamo con garantía inmobiliaria? Guía clara'
 description: 'Qué es un préstamo con garantía inmobiliaria, cómo funciona, qué pasa con tu propiedad y cuándo conviene. Explicado sin letras chiquitas.'
 pubDate: 2026-12-15
+estilo: arcos
+paleta: cielo
 pillar: aprende
 keyword: préstamo con garantía inmobiliaria
 tags: [garantía inmobiliaria, liquidez, educación financiera]

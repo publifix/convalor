@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { ESTILOS, PALETA_KEYS } from './lib/visual';
 
 /**
  * Blog "Aprende" de Convalor.
@@ -22,8 +23,9 @@ const blog = defineCollection({
       keyword: z.string(),
       tags: z.array(z.string()).default([]),
       audience: z.enum(['negocio', 'liquidez', 'cripto', 'general']).default('general'),
-      /** Visual de portada: plasta de degradado automática. `tone` fuerza la familia de color. */
-      tone: z.enum(['aqua', 'navy', 'mist', 'ink']).optional(),
+      /** Visual de portada generativo (automático por slug). Se pueden forzar estilo y paleta. */
+      estilo: z.enum(ESTILOS).optional(),
+      paleta: z.enum(PALETA_KEYS).optional(),
       /** Opcional: foto de portada (solo si se tiene; nunca bloquea la publicación). */
       cover: image().optional(),
       coverAlt: z.string().optional(),

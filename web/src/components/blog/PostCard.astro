@@ -11,7 +11,7 @@ interface Props {
   index?: number;
 }
 const { post, size = 'md', index = 0 } = Astro.props;
-const { title, description, pillar, pubDate, tone } = post.data;
+const { title, description, pillar, pubDate } = post.data;
 const lg = size === 'lg';
 ---
 
@@ -23,10 +23,7 @@ const lg = size === 'lg';
   <div class="relative overflow-hidden">
     <PostVisual
       slug={post.id}
-      pillar={pillar}
-      tone={tone}
-      width={lg ? 1200 : 960}
-      height={lg ? 900 : 600}
+      large={lg}
       class:list={['transition duration-700 group-hover:scale-[1.03]', lg ? 'aspect-[16/10] md:h-full md:aspect-auto md:min-h-[22rem]' : 'aspect-[16/10]']}
     />
     <div class="absolute top-4 left-4"><Chip tone="ink">{PILLAR_META[pillar].label}</Chip></div>

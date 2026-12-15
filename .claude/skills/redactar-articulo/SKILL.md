@@ -25,7 +25,8 @@ pillar: aprende            # aprende | asi-funciona | voces-reales | detras-de-c
 keyword: palabra clave principal
 tags: [tag1, tag2, tag3]
 audience: general          # negocio | liquidez | cripto | general
-tone: navy                 # opcional: aqua | mist | navy | ink. Si no se pone, se elige sola por pilar
+estilo: esferas            # opcional: malla | aurora | geometrico | esferas | ondas | arcos
+paleta: laguna             # opcional: laguna | menta | noche | arena | cielo | profundo | lima
 faq:                       # 2–4 preguntas reales; generan acordeón + datos estructurados FAQPage
   - q: '¿Pregunta?'
     a: 'Respuesta corta (1–3 frases).'
@@ -45,13 +46,14 @@ Cuerpo (Markdown):
   de contacto ya los pone la plantilla; no los repitas).
 
 ## 3. Visual de portada (sin fotos)
-- El blog **no usa fotos**: la portada, las tarjetas y la imagen para compartir (Open Graph) son
-  plastas de degradado con la paleta Convalor y el check de la V, generadas solas desde el slug
-  (`web/src/lib/visual.ts`, componente `PostVisual`, imagen `/og/<slug>.jpg`).
-- Nunca esperes ni pidas una foto para publicar. Usa `tone` solo para variar si dos artículos
-  seguidos salen con la misma familia de color (aprende: aqua/mist/navy; así funciona: navy/aqua;
-  voces reales: mist/aqua; detrás de Convalor: ink/navy).
-- `cover`/`coverAlt` siguen siendo opcionales en el esquema, pero no se usan en el diseño.
+- El blog **no usa fotos**. La portada, la tarjeta y la imagen para compartir son una composición
+  generativa con la paleta ampliada (aqua, navy, negro + tonos vecinos), renderizada en el build:
+  `web/src/lib/visual.ts` (estilos y paletas), `/visual/<slug>.webp` y `/og/<slug>.jpg`.
+- 6 estilos (malla, aurora, geometrico, esferas, ondas, arcos) × 7 paletas. Si no se indican, se
+  eligen solas por slug. **Elige `estilo` y `paleta` a mano** para que dos artículos seguidos no
+  repitan estilo ni paleta (revisa los últimos 3 artículos). Muestrario:
+  `/mnt/project-files/blog/previews/muestrario-visuales.jpg`.
+- Nunca esperes ni pidas una foto para publicar. No uses el check de la V como decoración.
 
 ## 4. Piezas para redes: `contenido/redes/<slug>.md`
 Sigue "Piezas derivadas por artículo" de la matriz: carrusel (6–8 slides), guion de reel
