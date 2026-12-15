@@ -1,0 +1,169 @@
+---
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import FeatureCard from '../../components/ui/FeatureCard.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Button from '../../components/ui/Button.astro';
+import StepsCompact from '../../components/sections/StepsCompact.astro';
+import Testimonials from '../../components/sections/Testimonials.astro';
+import CTABand from '../../components/sections/CTABand.astro';
+import tienda from '../../assets/photos/negocio-tienda.jpg';
+import familia from '../../assets/photos/familia-hogar.jpg';
+import { SOLUTIONS } from '../../data/content';
+import { WHATSAPP_NUMBER } from '../../lib/constants';
+import { whatsappLink } from '../../lib/loan';
+import { withBase } from '../../lib/url';
+import type { IconName } from '../../lib/icons';
+
+type Slug = 'negocio' | 'liquidez';
+
+interface Solution {
+  title: string;
+  metaTitle: string;
+  description: string;
+  intro: string;
+  image: ImageMetadata;
+  imageAlt: string;
+  imagePos: string;
+  usesTitle: string;
+  uses: { icon: IconName; title: string; desc: string }[];
+  whyTitle: string;
+  why: { title: string; desc: string }[];
+  message: string;
+  ctaTitle: string;
+  ctaHighlight: string;
+}
+
+// Público A y B del Manual de Marca §01.
+const DATA: Record<Slug, Solution> = {
+  negocio: {
+    title: 'Capital para tu negocio, sin esperar al banco',
+    metaTitle: 'Préstamo para tu negocio — Convalor',
+    description: 'Capital para emprendedores en Querétaro respaldado por tu inmueble. Respuesta en máximo 48 horas.',
+    intro: 'Si tu negocio necesita capital y no calificas, o no quieres esperar meses a la banca tradicional, el valor de tu inmueble puede ser tu respaldo.',
+    image: tienda,
+    imageAlt: 'Emprendedora atendiendo su tienda por teléfono',
+    imagePos: 'object-[60%_40%]',
+    usesTitle: 'Para qué lo usan nuestros clientes',
+    uses: [
+      { icon: 'briefcase', title: 'Capital de trabajo', desc: 'Sostén la operación mientras llegan tus cobros.' },
+      { icon: 'layers', title: 'Inventario o equipo', desc: 'Compra lo que tu negocio necesita para vender más.' },
+      { icon: 'building', title: 'Expansión', desc: 'Abre otro punto, remodela o amplía tu espacio.' },
+      { icon: 'doc', title: 'Ordenar pasivos', desc: 'Junta deudas del negocio en un solo pago claro.' },
+    ],
+    whyTitle: 'Pensado para emprendedores',
+    why: [
+      { title: 'Sin historial perfecto', desc: 'Tu inmueble respalda el préstamo, no solo tu buró.' },
+      { title: 'A tu ritmo', desc: 'Eliges el plazo para que el pago se acomode a tu flujo.' },
+      { title: 'Rápido de verdad', desc: 'Respuesta en máximo 48 horas con documentos completos.' },
+    ],
+    message: 'Hola, quiero un préstamo con garantía inmobiliaria para mi negocio.',
+    ctaTitle: '¿Listo para hacer crecer tu',
+    ctaHighlight: 'negocio',
+  },
+  liquidez: {
+    title: 'Liquidez cuando más la necesitas',
+    metaTitle: 'Préstamo para una necesidad puntual — Convalor',
+    description: 'Resuelve gastos de salud, deudas u oportunidades con un préstamo respaldado por tu inmueble, sin letras chiquitas.',
+    intro: 'Para propietarios con una necesidad puntual que buscan una solución rápida y clara. Te acompañamos en cada paso, sin presión.',
+    image: familia,
+    imageAlt: 'Familia en la sala de su casa',
+    imagePos: 'object-[50%_35%]',
+    usesTitle: 'Situaciones en las que ayudamos',
+    uses: [
+      { icon: 'heart', title: 'Gastos de salud', desc: 'Atiende lo urgente sin descapitalizarte.' },
+      { icon: 'doc', title: 'Ordenar tus deudas', desc: 'Cambia varias deudas por un solo pago claro.' },
+      { icon: 'arrow-up-right', title: 'Una oportunidad', desc: 'Aprovecha una inversión o compra que no puede esperar.' },
+      { icon: 'home', title: 'Imprevistos del hogar', desc: 'Reparaciones o gastos familiares que no planeaste.' },
+    ],
+    whyTitle: 'Tranquilidad antes que prisa',
+    why: [
+      { title: 'Sin letras chiquitas', desc: 'Conoces cada condición antes de firmar.' },
+      { title: 'Acompañamiento humano', desc: 'Un asesor resuelve tus dudas por WhatsApp.' },
+      { title: 'Tu casa respalda', desc: 'La garantía respalda el crédito, no lo transfiere de entrada.' },
+    ],
+    message: 'Hola, necesito liquidez para una necesidad puntual y quiero conocer opciones con Convalor.',
+    ctaTitle: '¿Resolvemos juntos tu',
+    ctaHighlight: 'necesidad',
+  },
+};
+
+export function getStaticPaths() {
+  return [{ params: { slug: 'negocio' } }, { params: { slug: 'liquidez' } }];
+}
+
+const slug = Astro.params.slug as Slug;
+const d = DATA[slug];
+const sol = SOLUTIONS[slug];
+const other = SOLUTIONS[slug === 'negocio' ? 'liquidez' : 'negocio'];
+const wa = whatsappLink(WHATSAPP_NUMBER, d.message);
+---
+
+<BaseLayout title={d.metaTitle} description={d.description}>
+  <PageHero
+    kicker={sol.label}
+    title={d.title}
+    crumbs={[{ label: 'Soluciones' }, { label: sol.label }]}
+    image={d.image}
+    imageAlt={d.imageAlt}
+    imagePos={d.imagePos}
+  >
+    {d.intro}
+    <Fragment slot="actions">
+      <Button href={wa} size="lg" icon="whatsapp" iconPosition="start" external>Solicita por WhatsApp</Button>
+      <Button href={withBase('simulador')} variant="ghost" size="lg" icon="calculator" iconPosition="start">Simula tu pago</Button>
+    </Fragment>
+  </PageHero>
+
+  <Section tone="light">
+    <SectionHeader number="01" kicker="Usos" title={d.usesTitle} align="left" />
+    <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {d.uses.map((u, i) => <FeatureCard icon={u.icon} title={u.title} tone="muted" index={i}>{u.desc}</FeatureCard>)}
+    </div>
+  </Section>
+
+  <Section tone="navy">
+    <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
+      <SectionHeader number="02" kicker="Por qué Convalor" title={d.whyTitle} align="left" />
+      <ul class="space-y-4">
+        {
+          d.why.map((w, i) => (
+            <li class="flex gap-5 rounded-card bg-surface-inverse-raised p-6 ring-1 ring-line-inverse" data-reveal style={`--reveal-i:${i}`}>
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-ink">
+                <Icon name="check" class="h-4 w-4" strokeWidth={2.6} />
+              </span>
+              <span>
+                <span class="block font-heading text-lg font-semibold">{w.title}</span>
+                <span class="mt-1 block text-white/70">{w.desc}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Section>
+
+  <StepsCompact number="03" tone="muted" />
+  <Testimonials number="04" only={slug} />
+
+  <Section tone="muted" spacing="sm">
+    <a href={withBase(`soluciones/${other.slug}`)} class="group flex flex-col gap-4 rounded-panel bg-surface p-8 ring-1 ring-line-subtle transition hover:shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-10">
+      <span class="flex items-center gap-5">
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-soft text-aqua-700"><Icon name={other.icon} /></span>
+        <span>
+          <span class="block text-xs font-semibold tracking-[0.14em] text-fg-subtle uppercase">También te puede interesar</span>
+          <span class="mt-1 block font-heading text-xl font-bold">{other.label}</span>
+          <span class="block text-fg-muted">{other.short}</span>
+        </span>
+      </span>
+      <span class="flex h-11 w-11 items-center justify-center self-end rounded-full bg-accent text-ink transition group-hover:translate-x-1 sm:self-auto">
+        <Icon name="arrow-right" class="h-5 w-5" strokeWidth={2.2} />
+      </span>
+    </a>
+  </Section>
+
+  <CTABand title={d.ctaTitle} highlight={d.ctaHighlight} message={d.message} />
+</BaseLayout>

@@ -1,9 +1,14 @@
 ---
 import { Image } from 'astro:assets';
-import photo from '../assets/photos/respaldo-personas.png';
-import Section from './ui/Section.astro';
-import SectionHeader from './ui/SectionHeader.astro';
-import Stat from './ui/Stat.astro';
+import photo from '../../assets/photos/respaldo-personas.png';
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Stat from '../ui/Stat.astro';
+
+interface Props {
+  number?: string;
+}
+const { number } = Astro.props;
 ---
 
 <Section id="respaldo" tone="navy" class="overflow-hidden">
@@ -22,7 +27,7 @@ import Stat from './ui/Stat.astro';
   </Fragment>
 
   <div class="grid items-center gap-14 lg:grid-cols-[1fr_auto] lg:gap-20">
-    <SectionHeader number="05" kicker="Respaldo" title="No somos una promesa nueva" align="left">
+    <SectionHeader number={number} kicker="Respaldo" title="No somos una promesa nueva" align="left">
       Convalor nace en Querétaro con más de 11 años de experiencia en microfinanzas detrás.
       Elegimos Querétaro por su gente que sabe remar contra corriente, la misma actitud con la que
       trabajamos todos los días.

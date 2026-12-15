@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Section from '../components/ui/Section.astro';
+import Accordion from '../components/ui/Accordion.astro';
+import CTABand from '../components/sections/CTABand.astro';
+import { FAQS, type FaqCategory } from '../data/content';
+
+const categories: { id: string; cat: FaqCategory; label: string }[] = [
+  { id: 'producto', cat: 'Producto', label: 'El préstamo' },
+  { id: 'proceso', cat: 'Proceso', label: 'El proceso' },
+  { id: 'pagos', cat: 'Pagos', label: 'Pagos' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="Preguntas frecuentes — Convalor"
+  description="Resolvemos tus dudas sobre préstamos con garantía inmobiliaria: requisitos, tiempos, pagos y qué pasa con tu propiedad."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <PageHero kicker="Preguntas frecuentes" title="Lo que todos preguntan, sin rodeos" crumbs={[{ label: 'Preguntas frecuentes' }]}>
+    Si tu duda no está aquí, escríbenos por WhatsApp y te respondemos en lenguaje claro.
+  </PageHero>
+
+  <Section tone="light">
+    <div class="grid gap-12 lg:grid-cols-[240px_1fr] lg:gap-16">
+      <nav aria-label="Categorías" class="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
+        <ul class="flex flex-wrap gap-2 lg:flex-col">
+          {
+            categories.map((c) => (
+              <li>
+                <a href={`#${c.id}`} class="inline-flex w-full items-center justify-between gap-3 rounded-control bg-surface-muted px-5 py-2.5 text-sm font-semibold transition hover:bg-accent-soft hover:text-accent-text">
+                  {c.label}
+                  <span class="text-xs text-fg-subtle">{FAQS.filter((f) => f.cat === c.cat).length}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class="space-y-14">
+        {
+          categories.map((c) => (
+            <div id={c.id} class="scroll-mt-28">
+              <h2 class="font-heading text-h3 font-bold">{c.label}</h2>
+              <Accordion items={FAQS.filter((f) => f.cat === c.cat)} class="mt-6" />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </Section>
+
+  <CTABand title="¿No encontraste tu" highlight="respuesta" text="Escríbenos y un asesor te responde por WhatsApp." message="Hola, tengo una pregunta sobre los préstamos de Convalor." />
+</BaseLayout>

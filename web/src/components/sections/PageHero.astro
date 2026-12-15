@@ -1,0 +1,71 @@
+---
+/**
+ * Encabezado de páginas internas: migas, kicker, título, bajada y foto opcional.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Chip from '../ui/Chip.astro';
+import Icon from '../ui/Icon.astro';
+import CheckMark from '../ui/CheckMark.astro';
+import { withBase } from '../../lib/url';
+
+interface Props {
+  kicker: string;
+  title: string;
+  crumbs?: { label: string; href?: string }[];
+  image?: ImageMetadata;
+  imageAlt?: string;
+  imagePos?: string;
+  tone?: 'warm' | 'navy';
+}
+
+const { kicker, title, crumbs = [], image, imageAlt = '', imagePos = 'object-center', tone = 'warm' } = Astro.props;
+const dark = tone === 'navy';
+---
+
+<section
+  class:list={[
+    'relative isolate overflow-hidden',
+    dark ? 'on-dark bg-surface-inverse text-white' : 'bg-surface-warm',
+  ]}
+>
+  <CheckMark class:list={['pointer-events-none absolute -top-24 -right-24 -z-10 h-[34rem] w-auto', dark ? 'text-accent/10' : 'text-accent/[0.08]']} />
+  <div class:list={['container-wide grid items-center gap-12 py-14 sm:py-20', image && 'lg:grid-cols-[1.1fr_1fr] lg:gap-16']}>
+    <div class="max-w-2xl">
+      <nav aria-label="Migas de pan" class="mb-8" data-reveal>
+        <ol class:list={['flex flex-wrap items-center gap-2 text-xs font-medium', dark ? 'text-white/55' : 'text-fg-subtle']}>
+          <li><a href={withBase('')} class="hover:underline">Inicio</a></li>
+          {crumbs.map((c) => (
+            <li class="flex items-center gap-2">
+              <Icon name="arrow-right" class="h-3 w-3" />
+              {c.href ? <a href={c.href} class="hover:underline">{c.label}</a> : <span aria-current="page" class={dark ? 'text-white' : 'text-fg'}>{c.label}</span>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <div data-reveal><Chip tone={dark ? 'glass' : 'soft'}>{kicker}</Chip></div>
+      <h1 class="mt-6 font-heading text-h1 font-bold" data-reveal style="--reveal-i:1">{title}</h1>
+      {Astro.slots.has('default') && (
+        <div class:list={['mt-6 max-w-xl text-lead', dark ? 'text-white/75' : 'text-fg-muted']} data-reveal style="--reveal-i:2">
+          <slot />
+        </div>
+      )}
+      {Astro.slots.has('actions') && (
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row" data-reveal style="--reveal-i:3"><slot name="actions" /></div>
+      )}
+    </div>
+    {image && (
+      <div class="relative" data-reveal style="--reveal-i:2">
+        <Image
+          src={image}
+          alt={imageAlt}
+          class:list={['aspect-[4/3] w-full rounded-panel object-cover shadow-float', imagePos]}
+          widths={[480, 720, 960, 1200]}
+          sizes="(min-width: 1024px) 45vw, 92vw"
+          loading="eager"
+          quality={76}
+        />
+      </div>
+    )}
+  </div>
+</section>

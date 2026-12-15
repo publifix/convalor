@@ -20,16 +20,43 @@ export const CONTACT = {
   email: 'hola@convalor.mx',
 };
 
-/** Enlaces a secciones de la página de inicio; funcionan desde cualquier página. */
-const home = (hash: string) => `${withBase('')}#${hash}`;
+export interface NavItem {
+  label: string;
+  href: string;
+  desc?: string;
+  icon?: 'briefcase' | 'heart';
+  children?: NavItem[];
+}
 
-export const NAV_LINKS = [
-  { label: 'Cómo funciona', href: home('como-funciona') },
-  { label: 'Calculadora', href: home('calculadora') },
-  { label: 'Nosotros', href: home('nosotros') },
-  { label: 'Preguntas', href: home('preguntas-frecuentes') },
-  { label: 'Contacto', href: home('contacto') },
-] as const;
+/** Navegación principal del sitio multipágina. */
+export const NAV: NavItem[] = [
+  { label: 'Cómo funciona', href: withBase('como-funciona') },
+  {
+    label: 'Soluciones',
+    href: withBase('soluciones/negocio'),
+    children: [
+      {
+        label: 'Para tu negocio',
+        href: withBase('soluciones/negocio'),
+        desc: 'Capital para crecer sin esperar al banco.',
+        icon: 'briefcase',
+      },
+      {
+        label: 'Para una necesidad puntual',
+        href: withBase('soluciones/liquidez'),
+        desc: 'Liquidez para salud, deudas u oportunidades.',
+        icon: 'heart',
+      },
+    ],
+  },
+  { label: 'Simulador', href: withBase('simulador') },
+  { label: 'Nosotros', href: withBase('nosotros') },
+  { label: 'Preguntas', href: withBase('preguntas-frecuentes') },
+  { label: 'Contacto', href: withBase('contacto') },
+];
+
+/** Lista plana (footer, mapa del sitio). */
+export const NAV_FLAT: NavItem[] = NAV.flatMap((item) => item.children ?? [item]);
 
 /** Perfiles oficiales confirmados por Convalor (dic 2026). */
 export const SOCIAL_LINKS = [

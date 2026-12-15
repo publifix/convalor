@@ -1,0 +1,51 @@
+---
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+import { STEPS } from '../../data/content';
+import { withBase } from '../../lib/url';
+
+interface Props {
+  number?: string;
+  tone?: 'light' | 'muted';
+  link?: boolean;
+}
+const { number, tone = 'light', link = true } = Astro.props;
+---
+
+<Section id="como-funciona" tone={tone}>
+  <SectionHeader number={number} kicker="Cómo funciona" title="De solicitud a liquidez, en 3 pasos" />
+
+  <ol class="mt-16 grid gap-5 md:grid-cols-3">
+    {
+      STEPS.map((step, i) => (
+        <li
+          class:list={['relative flex flex-col rounded-card p-8', tone === 'light' ? 'bg-surface-muted' : 'bg-surface ring-1 ring-line-subtle']}
+          data-reveal
+          style={`--reveal-i:${i}`}
+        >
+          <div class="flex items-center justify-between">
+            <span class="font-heading text-5xl font-bold text-aqua-700 tabular-nums" aria-hidden="true">{step.num}</span>
+            <span class:list={['rounded-control px-3 py-1 text-xs font-semibold text-fg-muted', tone === 'light' ? 'bg-surface' : 'bg-surface-muted']}>{step.meta}</span>
+          </div>
+          <h3 class="mt-10 font-heading text-h3 font-semibold">{step.title}</h3>
+          <p class="mt-2 text-fg-muted">{step.short}</p>
+          {i < STEPS.length - 1 && (
+            <span class="absolute top-1/2 -right-4 z-10 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-accent text-ink md:flex" aria-hidden="true">
+              <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.4} />
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+
+  {
+    link && (
+      <div class="mt-12 text-center">
+        <Button href={withBase('como-funciona')} variant="ghost" icon="arrow-right">Ver el proceso completo</Button>
+      </div>
+    )
+  }
+</Section>

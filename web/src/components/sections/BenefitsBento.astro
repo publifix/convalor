@@ -1,0 +1,66 @@
+---
+/**
+ * "Por qué Convalor" en formato bento sobre navy.
+ */
+import { Image } from 'astro:assets';
+import asesoria from '../../assets/photos/asesoria.jpg';
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Icon from '../ui/Icon.astro';
+import Stat from '../ui/Stat.astro';
+
+interface Props {
+  number?: string;
+  id?: string;
+}
+const { number, id = 'por-que-convalor' } = Astro.props;
+const card = 'rounded-card bg-surface-inverse-raised p-7 ring-1 ring-line-inverse';
+---
+
+<Section id={id} tone="navy" width="wide">
+  <SectionHeader number={number} kicker="Por qué Convalor" title="Garantía real, préstamo real" align="left" />
+
+  <div class="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[auto_auto]">
+    <!-- Trato humano (grande) -->
+    <article class="group relative isolate flex min-h-[22rem] flex-col justify-end overflow-hidden rounded-card p-7 ring-1 ring-line-inverse md:col-span-2 lg:row-span-2" data-reveal>
+      <Image src={asesoria} alt="Asesor revisando opciones con una pareja" class="absolute inset-0 -z-10 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" widths={[480, 720, 1024]} sizes="(min-width: 1024px) 45vw, 92vw" quality={72} />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/60 to-transparent" aria-hidden="true" />
+      <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-accent text-ink"><Icon name="chat" /></span>
+      <h3 class="mt-5 font-heading text-h3 font-bold">Trato humano</h3>
+      <p class="mt-2 max-w-md text-white/75">Un asesor te acompaña por WhatsApp en cada paso. Sin call center, sin presión.</p>
+    </article>
+
+    <article class:list={[card, 'flex flex-col justify-between']} data-reveal style="--reveal-i:1">
+      <Stat value="11" prefix="+" label="Años de experiencia" tone="dark" />
+      <p class="mt-6 text-sm text-white/65">Experiencia en microfinanzas detrás de cada decisión.</p>
+    </article>
+
+    <article class:list={[card, 'flex flex-col justify-between']} data-reveal style="--reveal-i:2">
+      <Stat value="48" suffix=" h" label="Respuesta máxima" tone="dark" />
+      <p class="mt-6 text-sm text-white/65">Cuando necesitas liquidez, cada día cuenta.</p>
+    </article>
+
+    <article class={card} data-reveal style="--reveal-i:1">
+      <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-accent-text-inverse"><Icon name="shield" /></span>
+      <h3 class="mt-5 font-heading text-lg font-semibold">Sin requisitos imposibles</h3>
+      <p class="mt-2 text-sm text-white/65">El valor de tu inmueble es tu respaldo.</p>
+    </article>
+
+    <article class={card} data-reveal style="--reveal-i:2">
+      <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-accent-text-inverse"><Icon name="doc" /></span>
+      <h3 class="mt-5 font-heading text-lg font-semibold">Condiciones claras</h3>
+      <p class="mt-2 text-sm text-white/65">Sabes exactamente qué firmas, sin letras chiquitas.</p>
+    </article>
+
+    <article class="flex flex-col gap-6 rounded-card bg-accent p-7 text-ink sm:flex-row sm:items-center sm:justify-between md:col-span-2 lg:col-span-4" data-reveal>
+      <div class="flex items-center gap-5">
+        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ink text-accent"><Icon name="layers" /></span>
+        <div>
+          <h3 class="font-heading text-xl font-bold">Solidez, no trámite</h3>
+          <p class="mt-1 text-sm text-ink/75">Convalor es institución, no financiera de trámite.</p>
+        </div>
+      </div>
+      <p class="font-heading text-lg font-semibold">Tu Patrimonio. Tu Solución.</p>
+    </article>
+  </div>
+</Section>

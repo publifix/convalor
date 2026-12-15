@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Calculadora from '../components/Calculadora.astro';
+import Section from '../components/ui/Section.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import FeatureCard from '../components/ui/FeatureCard.astro';
+import CTABand from '../components/sections/CTABand.astro';
+---
+
+<BaseLayout
+  title="Simulador de préstamo — Convalor"
+  description="Calcula tu pago mensual aproximado según el monto y el plazo de tu préstamo con garantía inmobiliaria."
+>
+  <PageHero kicker="Simulador" title="Calcula tu pago en segundos" crumbs={[{ label: 'Simulador' }]}>
+    Mueve el monto y el plazo para ver tu pago mensual aproximado. Cuando estés listo, envía el
+    resultado por WhatsApp y un asesor lo revisa contigo.
+  </PageHero>
+
+  <div class="-mt-2">
+    <Calculadora showHeader={false} tone="light" />
+  </div>
+
+  <Section tone="muted">
+    <SectionHeader number="01" kicker="Cómo leer tu resultado" title="Lo que significa tu número" />
+    <div class="mt-14 grid gap-5 md:grid-cols-3">
+      <FeatureCard icon="calculator" title="Es una estimación" index={0}>
+        Se calcula con pagos fijos y una tasa de referencia. Tu tasa final se confirma al analizar tu garantía.
+      </FeatureCard>
+      <FeatureCard icon="home" title="Tu inmueble cuenta" index={1}>
+        El monto que puedes obtener depende del valor de la propiedad que respalda tu préstamo.
+      </FeatureCard>
+      <FeatureCard icon="chat" title="Lo revisamos contigo" index={2}>
+        Envía tu simulación por WhatsApp y un asesor te dice qué condiciones aplican a tu caso.
+      </FeatureCard>
+    </div>
+    <!-- TODO(convalor): mostrar tasa, CAT y comisiones oficiales cuando se confirmen. -->
+    <p class="mx-auto mt-12 max-w-3xl text-center text-legal text-fg-subtle">
+      La simulación es informativa y no representa una oferta ni un compromiso de crédito. Las
+      condiciones finales (tasa, plazo y monto) se confirman tras el análisis de tu solicitud y de tu
+      garantía.
+    </p>
+  </Section>
+
+  <CTABand title="¿Te hace sentido el" highlight="resultado" message="Hola, hice una simulación en su sitio y quiero revisarla con un asesor." />
+</BaseLayout>
